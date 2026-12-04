@@ -11,6 +11,8 @@ dependencies = [
     "pymysql>=1.1",
     "cryptography>=42",
     "fastapi>=0.110",
+    # opentelemetry-api 1.46 made get_logger(version=...) keyword-only, which crashes FastAPI 0.165 requests
+    "opentelemetry-api<1.46",
     "uvicorn>=0.29",
     "pydantic>=2.6",
     "streamlit>=1.35",

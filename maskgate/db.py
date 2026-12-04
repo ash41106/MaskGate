@@ -45,6 +45,51 @@ def engine_for_url(url: str) -> Engine:
     return create_engine(url, future=True, pool_pre_ping=True, pool_size=5, max_overflow=5)
 
 
+@cache
+def readonly_engine(backend: str, statement_timeout_ms: int = 15000) -> Engine:
+    """Engine whose sessions are read-only, with a statement timeout (defence in depth for the gateway).
+
+    PostgreSQL: ``default_transaction_read_only``; MySQL: ``SESSION TRANSACTION READ ONLY``;
+    SQLite: ``PRAGMA query_only``. Production should also use a database user with SELECT-only grants.
+    """
+    url = db_url(backend)
+    if backend == "sqlite":
+        eng = create_engine(url, future=True)
+
+        @event.listens_for(eng, "connect")
+        def _ro(dbapi_conn, _record):  # noqa: ANN001
+            from maskgate.rewriter.masks import register_sqlite_functions
+
+            register_sqlite_functions(dbapi_conn, key_provider().hmac_key())
+            dbapi_conn.execute("PRAGMA query_only = ON")
+
+        return eng
+    eng = create_engine(url, future=True, pool_pre_ping=True, pool_size=5, max_overflow=10)
+
+    @event.listens_for(eng, "connect")
+    def _ro_server(dbapi_conn, _record):  # noqa: ANN001
+        cur = dbapi_conn.cursor()
+        if backend == "postgres":
+            cur.execute("SET default_transaction_read_only = on")
+            cur.execute(f"SET statement_timeout = {int(statement_timeout_ms)}")
+        else:
+            cur.execute("SET SESSION TRANSACTION READ ONLY")
+            cur.execute(f"SET SESSION max_execution_time = {int(statement_timeout_ms)}")
+        cur.close()
+        if backend == "postgres":
+            dbapi_conn.commit()
+
+    return eng
+
+
+def has_bank_schema(backend: str) -> bool:
+    """True if the backend is reachable and has a ``customers`` table."""
+    try:
+        return "customers" in list_tables(engine(backend))
+    except Exception:
+        return False
+
+
 def engine(backend: str) -> Engine:
     """Engine for a named backend (sqlite / postgres / mysql)."""
     return engine_for_url(db_url(backend))

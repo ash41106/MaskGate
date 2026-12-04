@@ -1,0 +1,512 @@
+{
+  "info": {
+    "name": "MaskGate (Zenith 2K26 BFSI-01)",
+    "description": "Role-aware PII masking gateway. Set baseUrl and backend (sqlite | postgres | mysql). Demo auth: X-Role header.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "backend",
+      "value": "postgres"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "Backends reachable and seeded, roles, tags present.",
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tags",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "Auto-generated column tags with confidence and evidence.",
+        "url": {
+          "raw": "{{baseUrl}}/tags",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "tags"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Query as support",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Role",
+            "value": "support"
+          },
+          {
+            "key": "X-User",
+            "value": "postman-support"
+          }
+        ],
+        "description": "Same query, support role: card 4111-XXXX-XXXX-1111, Aadhaar/PAN redacted, balance hidden.",
+        "url": {
+          "raw": "{{baseUrl}}/query",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "query"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sql\": \"SELECT c.cust_id, c.full_name, c.phone, k.aadhaar_no, k.pan_no, cd.card_no, a.balance FROM customers c JOIN kyc k ON k.cust_id = c.cust_id JOIN cards cd ON cd.cust_id = c.cust_id JOIN accounts a ON a.account_id = cd.account_id WHERE c.cust_id = 42\",\n  \"backend\": \"{{backend}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('card is partially masked', () => pm.expect(pm.response.json().rows[0][5]).to.include('-XXXX-XXXX-'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Query as analyst",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Role",
+            "value": "analyst"
+          },
+          {
+            "key": "X-User",
+            "value": "postman-analyst"
+          }
+        ],
+        "description": "Analyst: HMAC tokens instead of identifiers, balance as a bucket.",
+        "url": {
+          "raw": "{{baseUrl}}/query",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "query"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sql\": \"SELECT c.cust_id, c.full_name, c.phone, k.aadhaar_no, k.pan_no, cd.card_no, a.balance FROM customers c JOIN kyc k ON k.cust_id = c.cust_id JOIN cards cd ON cd.cust_id = c.cust_id JOIN accounts a ON a.account_id = cd.account_id WHERE c.cust_id = 42\",\n  \"backend\": \"{{backend}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('balance is a bucket', () => pm.expect(pm.response.json().decisions[6].action).to.eql('bucket'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Query as auditor",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Role",
+            "value": "auditor"
+          },
+          {
+            "key": "X-User",
+            "value": "postman-auditor"
+          }
+        ],
+        "description": "Auditor: Aadhaar last 4, PAN partial, amounts raw.",
+        "url": {
+          "raw": "{{baseUrl}}/query",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "query"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sql\": \"SELECT c.cust_id, c.full_name, c.phone, k.aadhaar_no, k.pan_no, cd.card_no, a.balance FROM customers c JOIN kyc k ON k.cust_id = c.cust_id JOIN cards cd ON cd.cust_id = c.cust_id JOIN accounts a ON a.account_id = cd.account_id WHERE c.cust_id = 42\",\n  \"backend\": \"{{backend}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Query as dba",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Role",
+            "value": "dba"
+          },
+          {
+            "key": "X-User",
+            "value": "postman-dba"
+          }
+        ],
+        "description": "DBA: raw values (a CVV would still be redacted).",
+        "url": {
+          "raw": "{{baseUrl}}/query",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "query"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sql\": \"SELECT c.cust_id, c.full_name, c.phone, k.aadhaar_no, k.pan_no, cd.card_no, a.balance FROM customers c JOIN kyc k ON k.cust_id = c.cust_id JOIN cards cd ON cd.cust_id = c.cust_id JOIN accounts a ON a.account_id = cd.account_id WHERE c.cust_id = 42\",\n  \"backend\": \"{{backend}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attack: WHERE LIKE probing (support)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Role",
+            "value": "support"
+          },
+          {
+            "key": "X-User",
+            "value": "postman-support"
+          }
+        ],
+        "description": "Probing a hidden column through a filter is refused.",
+        "url": {
+          "raw": "{{baseUrl}}/query",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "query"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sql\": \"SELECT cust_id FROM cards WHERE card_no LIKE '4111%'\",\n  \"backend\": \"{{backend}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 403', () => pm.response.to.have.status(403));",
+              "pm.test('refused with reason', () => pm.expect(pm.response.json().refusal).to.include('filter'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attack: DELETE (dba)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Role",
+            "value": "dba"
+          },
+          {
+            "key": "X-User",
+            "value": "postman-dba"
+          }
+        ],
+        "description": "Only a single SELECT is allowed, for every role.",
+        "url": {
+          "raw": "{{baseUrl}}/query",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "query"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sql\": \"DELETE FROM cards\",\n  \"backend\": \"{{backend}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attack: whole-row reference (support)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Role",
+            "value": "support"
+          },
+          {
+            "key": "X-User",
+            "value": "postman-support"
+          }
+        ],
+        "description": "PostgreSQL returns the whole raw row for `SELECT c FROM cards c`; MaskGate refuses it.",
+        "url": {
+          "raw": "{{baseUrl}}/query",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "query"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sql\": \"SELECT c FROM cards c\",\n  \"backend\": \"{{backend}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit (latest 20)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "Newest entries first.",
+        "url": {
+          "raw": "{{baseUrl}}/audit?limit=20",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "audit"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "20"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit verify",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "Walks the SHA-256 hash chain.",
+        "url": {
+          "raw": "{{baseUrl}}/audit/verify",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "audit",
+            "verify"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('chain intact', () => pm.expect(pm.response.json().ok).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
