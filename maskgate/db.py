@@ -6,9 +6,9 @@ import hashlib
 from functools import cache
 from typing import Any
 
-from sqlalchemy import Engine, create_engine, inspect, text
+from sqlalchemy import Engine, create_engine, event, inspect, text
 
-from maskgate.config import BACKENDS, db_url
+from maskgate.config import BACKENDS, db_url, key_provider
 
 
 @cache
@@ -20,7 +20,28 @@ def engine_for_url(url: str) -> Engine:
         path = url.split("sqlite:///", 1)[-1]
         if path and path != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
-        return create_engine(url, future=True)
+        eng = create_engine(url, future=True)
+
+        @event.listens_for(eng, "connect")
+        def _register(dbapi_conn, _record):  # noqa: ANN001 - SQLAlchemy hook signature
+            from maskgate.rewriter.masks import register_sqlite_functions
+
+            try:
+                key = key_provider().hmac_key()
+            except RuntimeError:
+                key = None
+            if key is None:
+                def _no_key(_v):  # noqa: ANN001
+                    raise RuntimeError("MASKGATE_HMAC_KEY is not set")
+
+                dbapi_conn.create_function("MG_HMAC", 1, _no_key)
+                from maskgate.rewriter.masks import redact_pii_py
+
+                dbapi_conn.create_function("MG_REDACT_PII", 1, redact_pii_py, deterministic=True)
+            else:
+                register_sqlite_functions(dbapi_conn, key)
+
+        return eng
     return create_engine(url, future=True, pool_pre_ping=True, pool_size=5, max_overflow=5)
 
 

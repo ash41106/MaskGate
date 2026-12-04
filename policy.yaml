@@ -1,0 +1,48 @@
+# MaskGate masking policy: which role sees what.
+#
+# Read it as: for data tagged <TAG> of type <PII TYPE>, each role gets an action.
+# "default" applies to any PII type of that tag that is not listed.
+# Anything the policy does not cover gets default_action (hidden), so mistakes fail closed.
+#
+# Actions
+#   raw            the real value
+#   redact         [REDACTED]
+#   partial_card   4111-XXXX-XXXX-1111 (first 4 and last 4 digits)
+#   last4          XXXXXXXX1234
+#   partial        first 2 and last 2 characters, e.g. RaXXXXar
+#   partial_email  r***@example.com
+#   hmac           keyed hash (16 hex chars): same input -> same token, so analysts can count and link
+#   bucket         amount range such as 50k-1L, so analysts can still aggregate
+#   bucket_score   credit score band such as 650-749
+#   year_only      1990 instead of 1990-05-17
+#   redact_pii     free text with numbers, PANs, emails and UPI IDs inside it replaced
+#   null           NULL
+
+roles: [support, analyst, auditor, dba]
+
+rules:
+  PII_HIGH:
+    CARD:        {support: partial_card, analyst: hmac,       auditor: partial_card, dba: raw}
+    CVV:         {support: redact,       analyst: redact,     auditor: redact,       dba: redact}   # nobody needs a CVV
+    CARD_EXPIRY: {support: redact,       analyst: redact,     auditor: raw,          dba: raw}
+    AADHAAR:     {support: redact,       analyst: hmac,       auditor: last4,        dba: raw}
+    PAN:         {support: redact,       analyst: hmac,       auditor: partial,      dba: raw}
+    ACCOUNT_NO:  {support: last4,        analyst: hmac,       auditor: raw,          dba: raw}
+    FREE_TEXT:   {support: redact_pii,   analyst: redact_pii, auditor: redact_pii,   dba: raw}
+    default:     {support: redact,       analyst: redact,     auditor: redact,       dba: raw}
+
+  FINANCIAL_CONFIDENTIAL:
+    SCORE:       {support: redact,       analyst: bucket_score, auditor: raw,        dba: raw}
+    default:     {support: redact,       analyst: bucket,       auditor: raw,        dba: raw}
+
+  PII_LOW:
+    NAME:        {support: raw,          analyst: hmac,       auditor: raw,          dba: raw}
+    EMAIL:       {support: partial_email, analyst: hmac,      auditor: raw,          dba: raw}
+    PHONE:       {support: last4,        analyst: hmac,       auditor: raw,          dba: raw}
+    DOB:         {support: redact,       analyst: year_only,  auditor: raw,          dba: raw}
+    default:     {support: partial,      analyst: hmac,       auditor: raw,          dba: raw}
+
+  PUBLIC:
+    default:     {support: raw,          analyst: raw,        auditor: raw,          dba: raw}
+
+default_action: redact     # anything unknown is hidden
