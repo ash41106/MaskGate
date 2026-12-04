@@ -20,7 +20,7 @@ the code; anything not yet measured says so.
 | 2 | Schema and generator; seed all three backends | Done |
 | 3 | Validators and tagger, with tests | Done |
 | 4 | Policy loader and masks, tests per dialect | Done |
-| 5 | Lineage, rewriter, guard, with tests | To do |
+| 5 | Lineage, rewriter, guard, with tests | Done |
 | 6 | Audit log with tamper test | To do |
 | 7 | Gateway, CLI, API, Postman collection | To do |
 | 8 | Streamlit UI | To do |
@@ -91,3 +91,29 @@ the code; anything not yet measured says so.
     finder is used only for detection.
 - Tests: `tests/test_policy_masks.py` 51 passed. Every action is executed **inside each database** (SQLite,
   PostgreSQL, MySQL) and compared with the Python reference. Full suite: 107 passed.
+
+### Step 5: lineage, rewriter, leak guard (done)
+- `rewriter/guard.py`: single statement only; root must be SELECT / UNION / INTERSECT / EXCEPT; the whole tree is
+  walked for DML/DDL/CALL/SET/PRAGMA/locks/bind parameters (catches `WITH d AS (DELETE ...)`), `SELECT INTO` and
+  `FOR UPDATE`. Function denylist (file access, sleep, settings, SQL-string executors such as `query_to_xml`,
+  `row_to_json`) plus an allow-list for functions sqlglot does not model. Unknown tables, table functions and
+  schema-qualified tables (e.g. `sqlite_master`, `information_schema.*`) are refused. **Whole-row references**
+  (PostgreSQL `SELECT c FROM cards c`, `row_to_json(c)`, `(c).card_no`) are refused: sqlglot qualifies them
+  without error, so this needed an explicit check (`exp.TableColumn`).
+- `rewriter/lineage.py`: resolves every column to base `(table, column)` pairs through aliases, CTEs, derived
+  tables, UNION branches (by position) and correlated subqueries; `COUNT(col)` arguments are ignored.
+- `rewriter/rewrite.py`: parse -> qualify (`SELECT *` expansion) -> table checks -> lineage -> guard -> **mask at
+  source** -> **strictest wins** wrapping. Hidden columns may not appear in WHERE / JOIN ON / GROUP BY / HAVING /
+  ORDER BY (incl. ordinals and aliases) / window functions / FILTER, or under MIN/MAX/SUM/AVG/GROUP_CONCAT/
+  STRING_AGG/ARRAY_AGG; COUNT is allowed. Two deliberate refinements:
+  - `IS [NOT] NULL` on a hidden column is allowed (masks keep NULLs, so it reveals nothing new).
+  - GROUP BY on a column whose action is `bucket` / `bucket_score` / `year_only` is rewritten to group by the
+    masked value (this is how "analysts can still aggregate"). Hashed and redacted columns stay refused in GROUP BY.
+  - MySQL column names are lower-cased before qualification (MySQL columns are case-insensitive).
+- Any exception anywhere -> refusal; the original SQL is never passed through.
+- Verified by hand: the customer-42 join returns identical masked rows on SQLite, PostgreSQL and MySQL for all
+  four roles, with identical HMAC tokens across backends.
+- Tests: `tests/test_rewriter.py` (lineage, executed masking with a raw-value scan, guard refusals, fail-closed,
+  untagged columns, key material). Full suite: 208 passed.
+  Fixed on the way: sqlglot 30 renamed `Scope.union_scopes` to `set_operation_scopes`; a test expectation for
+  correlated-subquery lineage was wrong (lineage correctly includes the correlation keys).
