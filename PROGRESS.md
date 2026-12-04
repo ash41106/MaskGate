@@ -23,7 +23,7 @@ the code; anything not yet measured says so.
 | 5 | Lineage, rewriter, guard, with tests | Done |
 | 6 | Audit log with tamper test | Done |
 | 7 | Gateway, CLI, API, Postman collection | Done |
-| 8 | Streamlit UI | To do |
+| 8 | Streamlit UI | Done |
 | 9 | Benchmark, report, worked example | To do |
 | 10 | README | To do |
 
@@ -147,3 +147,27 @@ the code; anything not yet measured says so.
   unchanged, read-only sessions, API status codes, CLI). Full suite: 227 passed.
 - Dependency issue found: `opentelemetry-api` 1.46.0 breaks FastAPI 0.165.1 (every request raised a TypeError in
   FastAPI's telemetry). Pinned `opentelemetry-api<1.46` in `pyproject.toml`.
+
+### Step 8: Streamlit UI (done)
+- `ui/app.py` + `.streamlit/config.toml` (light theme). Sidebar: backend (only seeded ones), 9 preset queries
+  (join for customer 42, simple, `SELECT *`, alias + SUBSTR trick, CTE, analyst aggregate by score band, free
+  text, two attacks), editable SQL, "Run for all four roles".
+- Role view: a **"Same record, four roles"** comparison table (field x role) and four colour-coded role cards
+  (support blue, analyst violet, auditor amber, dba slate). Masked cells are tinted by family (hidden / partial /
+  HMAC token / generalised) with a legend. Each card has an expander with the rewritten SQL and the decision table.
+  First version showed 10-column results in narrow cards (only 3 fields visible); fixed with the comparison table
+  and transposed cards for results of 3 rows or fewer.
+- Tabs: Tagging (counts, agreement with ground truth, confidence bars, evidence), Attacks (live red-team run:
+  passed / blocked / masked / leaks), Audit (latest 50 + Verify chain), Proof (raw table checksums: session
+  baseline vs re-check).
+- Pulled forward from step 9 because the Attacks tab needs them: `bench/attacks.yaml` (60 attacks, 52-56 apply per
+  backend) and `maskgate/redteam.py` (runner + raw-value leak scanner).
+  - Scanner fixes found on the way: CVV `005` was normalised to `5` and matched ids and counts (false positives);
+    numbers and scores are now only matched in columns with sensitive lineage, and text values as text.
+    HMAC tokens such as `..e5..` overflowed `Decimal`.
+  - LATERAL subqueries failed closed (refused) because lineage did not step through sqlglot's UDTF scope; fixed.
+  - Positive control test: the scanner flags raw card / PAN / CVV / balance values read straight from the DB.
+- Red-team (run live in the UI, PostgreSQL): 56/56 passed, 32 blocked, 24 ran masked, 0 leaks.
+- `bench/screenshots.py` (Playwright + Chromium) saves `results/screenshots/*.png`; `tests/test_ui.py` runs the
+  app headlessly with Streamlit's AppTest. Full suite: 233 passed.
+- Run: `python tasks.py ui` (or `streamlit run ui/app.py`).

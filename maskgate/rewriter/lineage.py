@@ -141,6 +141,13 @@ class Resolver:
         if depth > MAX_DEPTH:
             raise LineageError("lineage too deep (recursive query?)")
         e = scope.expression
+        if isinstance(e, exp.Lateral):
+            # LATERAL (subquery) is a UDTF scope wrapping the subquery's own scope
+            inner = [s for s in scope.sources.values() if isinstance(s, Scope)
+                     and isinstance(s.expression, exp.Select | exp.SetOperation)]
+            if len(inner) != 1:
+                raise LineageError("unsupported LATERAL form")
+            return self.output_by_name(inner[0], name, depth + 1)
         names = _named_selects(e)
         if name not in names:
             raise LineageError(f"derived table has no column {name!r}")
