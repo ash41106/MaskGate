@@ -212,3 +212,13 @@ the code; anything not yet measured says so.
   tagging score there.
 - Ideas not built: NER for free text, a concurrency/throughput test, the AWS adapters in `deploy/aws/README.md`,
   letting support look customers up by an HMAC of the phone number instead of refusing the filter.
+
+### UI refresh (after step 10)
+- Streamlit app restyled (warm cream / coral theme, Instrument Serif + Manrope via Google Fonts with system
+  fallbacks): a hero with an animated iridescent gradient, a serif/sans headline and three glass stat cards (the
+  middle one highlighted, "+" shows a tooltip). The stat numbers are read live from `results/metrics.json`
+  (red-team totals, gateway p50 for the selected backend) and `results/tags.json`; a card says so when the data
+  is missing. Tabs are a pill switcher, buttons are dark pills, role cards are gradient chips, tables are rounded.
+- Only CSS/HTML changed; tab names and button labels are unchanged, so `tests/test_ui.py` and
+  `bench/screenshots.py` still work (screenshot viewport is now 1700x1500). Screenshots retaken.
+- Streamlit 1.68 tabs are react-aria: style `[role="tablist"]` / `[data-testid="stTab"]`, not `data-baseweb`.

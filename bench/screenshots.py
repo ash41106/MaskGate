@@ -52,7 +52,7 @@ def main() -> int:
         wait_for(url + "/_stcore/health")
         with sync_playwright() as p:
             browser = p.chromium.launch()
-            page = browser.new_page(viewport={"width": 1800, "height": 1050}, device_scale_factor=1)
+            page = browser.new_page(viewport={"width": 1700, "height": 1500}, device_scale_factor=1)
             page.goto(url)
             page.get_by_text("Rewritten SQL and decisions").first.wait_for(timeout=90_000)
             if a.backend != "postgres":
