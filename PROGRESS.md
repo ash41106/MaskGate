@@ -21,7 +21,7 @@ the code; anything not yet measured says so.
 | 3 | Validators and tagger, with tests | Done |
 | 4 | Policy loader and masks, tests per dialect | Done |
 | 5 | Lineage, rewriter, guard, with tests | Done |
-| 6 | Audit log with tamper test | To do |
+| 6 | Audit log with tamper test | Done |
 | 7 | Gateway, CLI, API, Postman collection | To do |
 | 8 | Streamlit UI | To do |
 | 9 | Benchmark, report, worked example | To do |
@@ -117,3 +117,15 @@ the code; anything not yet measured says so.
   untagged columns, key material). Full suite: 208 passed.
   Fixed on the way: sqlglot 30 renamed `Scope.union_scopes` to `set_operation_scopes`; a test expectation for
   correlated-subquery lineage was wrong (lineage correctly includes the correlation keys).
+
+### Step 6: audit log (done)
+- `maskgate/audit.py`: append-only JSONL; `entry_hash = SHA-256(prev_hash + canonical JSON)`, genesis = 64 zeros.
+  Stores a SHA-256 of the user's SQL (not the SQL itself, which may contain PII literals), the rewritten SQL,
+  per-column decisions, row count and outcome. `verify()` walks the chain and reports the first broken line
+  and why (edited / deleted or reordered / not JSON). `AuditSink` is an interface (S3 Object Lock later).
+- Cross-process safe: an exclusively created lock file plus an in-process lock.
+- Tests: `tests/test_audit.py` 7 passed: an edit in a **copy** of the file is caught at the right line while the
+  original still verifies; an edit with a recomputed hash is still caught (next link breaks); deletion is caught;
+  100 threaded appends and 80 appends from 4 separate processes keep a valid chain. Full suite: 215 passed.
+  Found on the way: on Windows a lock file being deleted raises `PermissionError` (not `FileExistsError`), which
+  lost appends under contention. The chain stayed valid but entries were dropped; fixed by retrying.
