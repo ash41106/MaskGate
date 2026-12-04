@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import hashlib
-from functools import lru_cache
+from functools import cache
 from typing import Any
 
 from sqlalchemy import Engine, create_engine, inspect, text
@@ -11,7 +11,7 @@ from sqlalchemy import Engine, create_engine, inspect, text
 from maskgate.config import BACKENDS, db_url
 
 
-@lru_cache(maxsize=None)
+@cache
 def engine_for_url(url: str) -> Engine:
     """Create (and cache) an engine for a SQLAlchemy URL."""
     if url.startswith("sqlite"):

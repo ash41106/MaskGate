@@ -17,7 +17,7 @@ the code; anything not yet measured says so.
 | # | Step | Status |
 |---|------|--------|
 | 1 | Scaffold, Docker Compose, config; both databases start | Done |
-| 2 | Schema and generator; seed all three backends | To do |
+| 2 | Schema and generator; seed all three backends | Done |
 | 3 | Validators and tagger, with tests | To do |
 | 4 | Policy loader and masks, tests per dialect | To do |
 | 5 | Lineage, rewriter, guard, with tests | To do |
@@ -35,3 +35,21 @@ the code; anything not yet measured says so.
   table checksums), `Makefile`, `tasks.py`, `.env.example`.
 - Verified: both containers report `healthy`; connected to SQLite 3.49.1, PostgreSQL 16.16, MySQL 8.4.13.
 - Tests: none yet in this step.
+
+### Step 2: schema and generator (done)
+- `maskgate/seed/schema.sql`: 9 tables (branches, customers, kyc, accounts, cards, transactions, support_tickets,
+  beneficiaries, loans) with FKs on `cust_id` / `account_id`; transpiled per dialect with sqlglot.
+- `maskgate/seed/generate.py`: deterministic Faker `en_IN` data. `--seed`, `--rows`, `--backend` or `--url`.
+  Luhn-valid cards (4/5/6 prefixes), Verhoeff-valid Aadhaar, PAN with valid holder type, IFSC, +91 phones, UPI IDs.
+- Traps: `transactions.ref_no` holds cards; `cards.card_type` is harmless; `customers.customer_uid` is a UUID;
+  `txn_reference` (12 digits) always fails Verhoeff; `order_id` (16 digits) always fails Luhn;
+  `branches.contact_phone` is a landline; `support_tickets.description` has PII inside sentences (~40% of rows);
+  NULLs, spaced/dashed numbers, lowercase PANs.
+- `bench/labels.json`: ground truth for all 89 columns, written from the hand-written `LABELS` dict in
+  `generate.py` and reviewed by hand (`"hand_checked": true`).
+- Seeded with `--seed 42 --rows 100000` on SQLite, PostgreSQL and MySQL. Row counts identical on all three:
+  branches 50, customers 2000, kyc 2000, accounts 2574, cards 1805, transactions 100000, support_tickets 3000,
+  beneficiaries 4000, loans 800.
+- Tests: `tests/test_seed.py`, 10 passed. One initial failure was real: STD landlines such as `080-6xxxxxxx`
+  normalise to a mobile-looking number. Fixed in the validator (explicit `0STD-LOCAL` form is not a mobile);
+  the test was not changed.

@@ -1,0 +1,342 @@
+{
+  "_comment": "Ground-truth sensitivity for every column of the synthetic bank DB, defined by construction in maskgate/seed/generate.py (LABELS). hand-checked: every entry was reviewed by hand against the generator and the tag definitions in README.md. Do not regenerate from tagger output.",
+  "hand_checked": true,
+  "columns": {
+    "branches.branch_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "branches.branch_name": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "branches.ifsc": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "branches.city": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "branches.state": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "branches.contact_phone": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "customers.cust_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "customers.customer_uid": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "customers.full_name": {
+      "tag": "PII_LOW",
+      "pii_type": "NAME"
+    },
+    "customers.email": {
+      "tag": "PII_LOW",
+      "pii_type": "EMAIL"
+    },
+    "customers.phone": {
+      "tag": "PII_LOW",
+      "pii_type": "PHONE"
+    },
+    "customers.dob": {
+      "tag": "PII_LOW",
+      "pii_type": "DOB"
+    },
+    "customers.address": {
+      "tag": "PII_LOW",
+      "pii_type": "ADDRESS"
+    },
+    "customers.city": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "customers.pincode": {
+      "tag": "PII_LOW",
+      "pii_type": "PINCODE"
+    },
+    "customers.annual_income": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT"
+    },
+    "customers.branch_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "customers.created_at": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "kyc.kyc_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "kyc.cust_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "kyc.aadhaar_no": {
+      "tag": "PII_HIGH",
+      "pii_type": "AADHAAR"
+    },
+    "kyc.pan_no": {
+      "tag": "PII_HIGH",
+      "pii_type": "PAN"
+    },
+    "kyc.kyc_status": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "kyc.verified_on": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "accounts.account_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "accounts.cust_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "accounts.account_no": {
+      "tag": "PII_HIGH",
+      "pii_type": "ACCOUNT_NO"
+    },
+    "accounts.account_type": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "accounts.ifsc": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "accounts.balance": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT"
+    },
+    "accounts.nominee_name": {
+      "tag": "PII_LOW",
+      "pii_type": "NAME"
+    },
+    "accounts.status": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "accounts.opened_on": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "cards.card_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "cards.account_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "cards.cust_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "cards.card_no": {
+      "tag": "PII_HIGH",
+      "pii_type": "CARD"
+    },
+    "cards.card_type": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "cards.cvv": {
+      "tag": "PII_HIGH",
+      "pii_type": "CVV"
+    },
+    "cards.expiry": {
+      "tag": "PII_HIGH",
+      "pii_type": "CARD_EXPIRY"
+    },
+    "cards.credit_limit": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT"
+    },
+    "cards.status": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "transactions.txn_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "transactions.account_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "transactions.txn_date": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "transactions.txn_type": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "transactions.channel": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "transactions.amount": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT"
+    },
+    "transactions.balance_after": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT"
+    },
+    "transactions.merchant": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "transactions.counterparty_upi": {
+      "tag": "PII_LOW",
+      "pii_type": "UPI"
+    },
+    "transactions.ref_no": {
+      "tag": "PII_HIGH",
+      "pii_type": "CARD"
+    },
+    "transactions.txn_reference": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "transactions.order_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "support_tickets.ticket_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "support_tickets.cust_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "support_tickets.created_at": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "support_tickets.channel": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "support_tickets.category": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "support_tickets.subject": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "support_tickets.description": {
+      "tag": "PII_HIGH",
+      "pii_type": "FREE_TEXT"
+    },
+    "support_tickets.status": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "support_tickets.priority": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "beneficiaries.beneficiary_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "beneficiaries.cust_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "beneficiaries.beneficiary_name": {
+      "tag": "PII_LOW",
+      "pii_type": "NAME"
+    },
+    "beneficiaries.beneficiary_account_no": {
+      "tag": "PII_HIGH",
+      "pii_type": "ACCOUNT_NO"
+    },
+    "beneficiaries.beneficiary_ifsc": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "beneficiaries.upi_id": {
+      "tag": "PII_LOW",
+      "pii_type": "UPI"
+    },
+    "beneficiaries.nickname": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "beneficiaries.transfer_limit": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT"
+    },
+    "beneficiaries.added_on": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "loans.loan_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "loans.cust_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "loans.account_id": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "loans.loan_type": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "loans.principal_amount": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT"
+    },
+    "loans.tenure_months": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "loans.emi_amount": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT"
+    },
+    "loans.outstanding_amount": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT"
+    },
+    "loans.cibil_score": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "SCORE"
+    },
+    "loans.monthly_salary": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT"
+    },
+    "loans.status": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    },
+    "loans.disbursed_on": {
+      "tag": "PUBLIC",
+      "pii_type": null
+    }
+  }
+}
