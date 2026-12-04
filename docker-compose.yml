@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: maskgate-postgres
+    environment:
+      POSTGRES_USER: maskgate
+      POSTGRES_PASSWORD: maskgate
+      POSTGRES_DB: bank
+    ports:
+      - "${PG_PORT:-55432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maskgate -d bank"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  mysql:
+    image: mysql:8.4
+    container_name: maskgate-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: maskgate-root
+      MYSQL_DATABASE: bank
+      MYSQL_USER: maskgate
+      MYSQL_PASSWORD: maskgate
+    command: ["--local-infile=1"]
+    ports:
+      - "${MYSQL_PORT:-33306}:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -pmaskgate-root --silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    volumes:
+      - mysqldata:/var/lib/mysql
+
+volumes:
+  pgdata:
+  mysqldata:
