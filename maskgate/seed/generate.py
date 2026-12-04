@@ -475,6 +475,18 @@ def write_labels(path: Path = PATHS.labels) -> None:
     path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
 
 
+def record_dataset(backend: str, seed: int, rows: int, counts: dict[str, int]) -> None:
+    """Remember how each backend was seeded (read by the benchmark report)."""
+    from datetime import UTC
+
+    path = PATHS.results / "dataset.json"
+    doc = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    doc[backend] = {"seed": seed, "transactions": rows, "row_counts": counts,
+                    "seeded_at": datetime.now(UTC).isoformat(timespec="seconds")}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--backend", choices=["sqlite", "postgres", "mysql"], default=None)
@@ -491,6 +503,7 @@ def main() -> None:
     t2 = time.perf_counter()
     if a.write_labels:
         write_labels()
+    record_dataset(backend_for_url(url), a.seed, a.rows, counts)
     print(f"seeded {backend_for_url(url)} (seed={a.seed}, rows={a.rows}) "
           f"build {t1 - t0:.1f}s, load {t2 - t1:.1f}s")
     for t, n in counts.items():

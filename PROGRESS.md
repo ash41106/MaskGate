@@ -24,7 +24,7 @@ the code; anything not yet measured says so.
 | 6 | Audit log with tamper test | Done |
 | 7 | Gateway, CLI, API, Postman collection | Done |
 | 8 | Streamlit UI | Done |
-| 9 | Benchmark, report, worked example | To do |
+| 9 | Benchmark, report, worked example | Done |
 | 10 | README | To do |
 
 ## Step log
@@ -171,3 +171,34 @@ the code; anything not yet measured says so.
 - `bench/screenshots.py` (Playwright + Chromium) saves `results/screenshots/*.png`; `tests/test_ui.py` runs the
   app headlessly with Streamlit's AppTest. Full suite: 233 passed.
 - Run: `python tasks.py ui` (or `streamlit run ui/app.py`).
+
+### Step 9: benchmark, report, worked example (done)
+- `bench/run_bench.py` writes `results/metrics.json` + `results/report.md` (and `results/bench_audit.jsonl`,
+  gitignored). Options: `--backends sqlite,postgres`, `--latency-n 1000`, `--skip-tests`, `--render-only`
+  (re-renders the report from the existing metrics.json, measures nothing). The full run takes ~10 min on this laptop.
+  - Tagging P/R/F1 per tag + sensitive-vs-public, and a held-out run with every column renamed `col_<n>`.
+  - Red team plus scanner positive control (6 raw columns read straight from the DB must be flagged).
+  - Row count + SHA-256 of every table before and after the whole run.
+  - Latency: 1,000 mixed queries per role and backend (10 shapes, seed 7); gateway overhead, DB time, audit
+    append and end-to-end p50/p95, no rewrite cache.
+  - Audit verify on the full chain plus a tamper test on a copy. Runs pytest last.
+  - Limitations are partly derived from the data (failures, skipped backends, types missed in the held-out run).
+- Schema got 9 foreign-key indexes; `generate.py` records seed/size in `results/dataset.json` for the report.
+- Full run, 2026-12-04, dataset seed 42 (116,229 rows, 100k transactions), all three backends:
+  - Tagging accuracy 1.000 on 84 columns everywhere. Held-out (names hidden): P 1.000 / R 0.367 / F1 0.537;
+    names, amounts, account numbers, CVV, address, pincode, score are not found from values alone.
+  - Red team: SQLite 52/52, PostgreSQL 56/56, MySQL 53/53, 0 leaks; scanner control 6/6 on each.
+  - Raw tables unchanged on all three backends.
+  - Gateway overhead p50/p95: SQLite 6.24/13.21 ms, PostgreSQL 2.83/8.65, MySQL 3.96/11.06. Audit append
+    (fsync, Windows) p50 9-22 ms dominates end-to-end (14-29 ms p50).
+  - Audit chain: 12,161 entries verified; tamper on line 6081 detected at line 6081. pytest: 233 passed.
+- `bench/worked_example.py` writes `results/worked_example.md`: customer 42, customers + kyc + cards join, the
+  rewritten SQL for support, the decisions table and the real rows for all four roles (MySQL 8.4.13), plus a
+  refused filter-on-hidden-column probe.
+- `deploy/aws/README.md`: AWS design only (KMS, S3 Object Lock, Cognito, Secrets Manager, RDS, ECS), marked not
+  deployed and not tested.
+
+### Next: step 10 (README)
+- README.md: problem, Mermaid architecture, 5-minute quick start (`python tasks.py demo`), CLI / API / UI usage,
+  how to point at the organisers' database (`MASKGATE_*_URL`, `maskgate tag --url`), AWS mapping, results links,
+  limitations.

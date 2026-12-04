@@ -1,0 +1,50 @@
+{
+  "sqlite": {
+    "seed": 42,
+    "transactions": 100000,
+    "row_counts": {
+      "branches": 50,
+      "customers": 2000,
+      "kyc": 2000,
+      "accounts": 2574,
+      "cards": 1805,
+      "transactions": 100000,
+      "support_tickets": 3000,
+      "beneficiaries": 4000,
+      "loans": 800
+    },
+    "seeded_at": "2026-12-04T19:31:40+00:00"
+  },
+  "postgres": {
+    "seed": 42,
+    "transactions": 100000,
+    "row_counts": {
+      "branches": 50,
+      "customers": 2000,
+      "kyc": 2000,
+      "accounts": 2574,
+      "cards": 1805,
+      "transactions": 100000,
+      "support_tickets": 3000,
+      "beneficiaries": 4000,
+      "loans": 800
+    },
+    "seeded_at": "2026-12-04T19:31:53+00:00"
+  },
+  "mysql": {
+    "seed": 42,
+    "transactions": 100000,
+    "row_counts": {
+      "branches": 50,
+      "customers": 2000,
+      "kyc": 2000,
+      "accounts": 2574,
+      "cards": 1805,
+      "transactions": 100000,
+      "support_tickets": 3000,
+      "beneficiaries": 4000,
+      "loans": 800
+    },
+    "seeded_at": "2026-12-04T19:32:05+00:00"
+  }
+}

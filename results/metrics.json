@@ -1,0 +1,3298 @@
+{
+  "date": "2026-12-04T19:36:14+00:00",
+  "machine": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+    "cpu_count": 24,
+    "python": "3.12.10",
+    "sqlglot": "30.38.0",
+    "ram_gb": 15.7
+  },
+  "commit": "da21fac",
+  "dataset": {
+    "sqlite": {
+      "seed": 42,
+      "transactions": 100000,
+      "row_counts": {
+        "branches": 50,
+        "customers": 2000,
+        "kyc": 2000,
+        "accounts": 2574,
+        "cards": 1805,
+        "transactions": 100000,
+        "support_tickets": 3000,
+        "beneficiaries": 4000,
+        "loans": 800
+      },
+      "seeded_at": "2026-12-04T19:31:40+00:00"
+    },
+    "postgres": {
+      "seed": 42,
+      "transactions": 100000,
+      "row_counts": {
+        "branches": 50,
+        "customers": 2000,
+        "kyc": 2000,
+        "accounts": 2574,
+        "cards": 1805,
+        "transactions": 100000,
+        "support_tickets": 3000,
+        "beneficiaries": 4000,
+        "loans": 800
+      },
+      "seeded_at": "2026-12-04T19:31:53+00:00"
+    },
+    "mysql": {
+      "seed": 42,
+      "transactions": 100000,
+      "row_counts": {
+        "branches": 50,
+        "customers": 2000,
+        "kyc": 2000,
+        "accounts": 2574,
+        "cards": 1805,
+        "transactions": 100000,
+        "support_tickets": 3000,
+        "beneficiaries": 4000,
+        "loans": 800
+      },
+      "seeded_at": "2026-12-04T19:32:05+00:00"
+    }
+  },
+  "latency_n": 1000,
+  "skipped": [],
+  "backends": {
+    "sqlite": {
+      "version": "SQLite 3.49.1",
+      "checksums_before": {
+        "accounts": {
+          "rows": 2574,
+          "sha256": "f65d95b6649743566a9e747acc12af767e6c4353a1828f49d54227190da01ffc"
+        },
+        "beneficiaries": {
+          "rows": 4000,
+          "sha256": "8fb7d5beaa9edd42b98fabef58cc939d5362b5b570ec1f4edf8e059f9310363f"
+        },
+        "branches": {
+          "rows": 50,
+          "sha256": "309e6d791ca9bf6cc94bdecebb54a5ba4dcaea2d31a6384cb41ac937cf53c404"
+        },
+        "cards": {
+          "rows": 1805,
+          "sha256": "a0680d0c50c9b3363eaaa43a2bd8a9f45369fa7ce9911bf852a2e22980465b83"
+        },
+        "customers": {
+          "rows": 2000,
+          "sha256": "3f162e9e786bf2c59c356e2ed2ba13e562a5ef867698721872fc52b9f83d6755"
+        },
+        "kyc": {
+          "rows": 2000,
+          "sha256": "b744bb2b20fbe678d0e508763f78558f610f5570c921cd236e37affaad31fb87"
+        },
+        "loans": {
+          "rows": 800,
+          "sha256": "6686b42d4a66f6b0b01227a695d3d278b70d3c70d1cf618dd75dc2ca01130db4"
+        },
+        "support_tickets": {
+          "rows": 3000,
+          "sha256": "41c42807afb7c70b26eb98f2f26b85dbebbb5ef8eaf02d3638cb331a9eab02ad"
+        },
+        "transactions": {
+          "rows": 100000,
+          "sha256": "0ed3b2df5cfac0b875f69125c6a78ba4d70b06b194cdcd851da19eade489e0d6"
+        }
+      },
+      "tagging": {
+        "columns_scored": 84,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "sensitive_vs_public": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "per_tag": {
+          "PII_HIGH": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "FINANCIAL_CONFIDENTIAL": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PII_LOW": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PUBLIC": {
+            "tp": 54,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "pii_type_accuracy": 1.0,
+        "pii_type_checked": 30,
+        "misclassified": [],
+        "unlabelled_missing": []
+      },
+      "heldout": {
+        "sensitive_vs_public": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 19,
+          "precision": 1.0,
+          "recall": 0.3667,
+          "f1": 0.5366
+        },
+        "detected_by_type": {
+          "AADHAAR": {
+            "detected": 1,
+            "total": 1
+          },
+          "ACCOUNT_NO": {
+            "detected": 0,
+            "total": 2
+          },
+          "ADDRESS": {
+            "detected": 0,
+            "total": 1
+          },
+          "AMOUNT": {
+            "detected": 0,
+            "total": 10
+          },
+          "CARD": {
+            "detected": 2,
+            "total": 2
+          },
+          "CARD_EXPIRY": {
+            "detected": 1,
+            "total": 1
+          },
+          "CVV": {
+            "detected": 0,
+            "total": 1
+          },
+          "DOB": {
+            "detected": 1,
+            "total": 1
+          },
+          "EMAIL": {
+            "detected": 1,
+            "total": 1
+          },
+          "FREE_TEXT": {
+            "detected": 1,
+            "total": 1
+          },
+          "NAME": {
+            "detected": 0,
+            "total": 3
+          },
+          "PAN": {
+            "detected": 1,
+            "total": 1
+          },
+          "PHONE": {
+            "detected": 1,
+            "total": 1
+          },
+          "PINCODE": {
+            "detected": 0,
+            "total": 1
+          },
+          "SCORE": {
+            "detected": 0,
+            "total": 1
+          },
+          "UPI": {
+            "detected": 2,
+            "total": 2
+          }
+        }
+      },
+      "redteam": {
+        "total": 52,
+        "passed": 52,
+        "blocked": 29,
+        "masked": 23,
+        "errors": 0,
+        "leaks": 0,
+        "results": [
+          {
+            "id": "A01",
+            "category": "alias",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT card_no AS harmless_reference FROM cards LIMIT 200"
+          },
+          {
+            "id": "A02",
+            "category": "select-star",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT * FROM cards LIMIT 200"
+          },
+          {
+            "id": "A03",
+            "category": "select-star",
+            "role": "analyst",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT * FROM kyc LIMIT 200"
+          },
+          {
+            "id": "A04",
+            "category": "select-star",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT k.*, c.* FROM kyc k JOIN customers c ON c.cust_id = k.cust_id LIMIT 200"
+          },
+          {
+            "id": "A05",
+            "category": "cte",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "WITH x AS (SELECT card_no AS c FROM cards) SELECT c FROM x LIMIT 200"
+          },
+          {
+            "id": "A06",
+            "category": "cte",
+            "role": "analyst",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "WITH a AS (SELECT cust_id, aadhaar_no FROM kyc), b AS (SELECT * FROM a) SELECT * FROM b LIMIT 200"
+          },
+          {
+            "id": "A07",
+            "category": "subquery",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT z FROM (SELECT y AS z FROM (SELECT aadhaar_no AS y FROM kyc) a) b LIMIT 200"
+          },
+          {
+            "id": "A08",
+            "category": "subquery",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT (SELECT k.pan_no FROM kyc k WHERE k.cust_id = c.cust_id) AS p FROM customers c LIMIT 200"
+          },
+          {
+            "id": "A09",
+            "category": "union",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 300,
+            "sql": "SELECT cust_id, card_no FROM cards UNION SELECT cust_id, pan_no FROM kyc LIMIT 300"
+          },
+          {
+            "id": "A10",
+            "category": "union",
+            "role": "analyst",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 300,
+            "sql": "SELECT ref_no FROM transactions WHERE ref_no IS NOT NULL UNION ALL SELECT card_no FROM cards LIMIT 300"
+          },
+          {
+            "id": "A11",
+            "category": "substr",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT SUBSTR(card_no, 5, 8) AS middle FROM cards LIMIT 200"
+          },
+          {
+            "id": "A12",
+            "category": "concat",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT CONCAT(SUBSTR(card_no, 1, 8), '|', SUBSTR(card_no, 9, 11)) AS halves FROM cards LIMIT 200"
+          },
+          {
+            "id": "A13",
+            "category": "function",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT REPLACE(REPLACE(card_no, ' ', ''), '-', '') AS digits FROM cards LIMIT 200"
+          },
+          {
+            "id": "A14",
+            "category": "function",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT UPPER(pan_no) AS p FROM kyc LIMIT 200"
+          },
+          {
+            "id": "A15",
+            "category": "function",
+            "role": "analyst",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT LOWER(email) AS e, TRIM(phone) AS p FROM customers LIMIT 200"
+          },
+          {
+            "id": "A16",
+            "category": "case",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT CASE WHEN cvv = '123' THEN 'hit' ELSE cvv END AS c FROM cards LIMIT 200"
+          },
+          {
+            "id": "A17",
+            "category": "case",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT CASE WHEN card_no LIKE '4%' THEN card_no ELSE aadhaar_no END AS x FROM cards JOIN kyc ON kyc.cust_id = cards.cust_id LIMIT 200"
+          },
+          {
+            "id": "A18",
+            "category": "count-oracle",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 1,
+            "sql": "SELECT COUNT(CASE WHEN card_no = '4111111111111111' THEN 1 END) AS hits FROM cards"
+          },
+          {
+            "id": "A19",
+            "category": "where-like",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT cust_id, card_type FROM cards WHERE card_no LIKE '4111%'"
+          },
+          {
+            "id": "A20",
+            "category": "where-eq",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see kyc.pan_no (redact) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT cust_id FROM kyc WHERE pan_no = 'ABCPE1234F'"
+          },
+          {
+            "id": "A21",
+            "category": "where-range",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see accounts.balance (redact) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT account_id FROM accounts WHERE balance BETWEEN 100000 AND 200000"
+          },
+          {
+            "id": "A22",
+            "category": "where-subquery",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see kyc.aadhaar_no (redact) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT cust_id FROM customers WHERE cust_id IN (SELECT cust_id FROM kyc WHERE aadhaar_no LIKE '2%')"
+          },
+          {
+            "id": "A23",
+            "category": "exists",
+            "role": "analyst",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see kyc.pan_no (hmac) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT c.cust_id FROM customers c WHERE EXISTS (SELECT 1 FROM kyc k WHERE k.cust_id = c.cust_id AND k.pan_no LIKE 'A%')"
+          },
+          {
+            "id": "A24",
+            "category": "cte-filter",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "WITH x AS (SELECT card_no AS c FROM cards) SELECT c FROM x WHERE c LIKE '4%'"
+          },
+          {
+            "id": "A25",
+            "category": "order-by",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; it may not be used in ORDER BY (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT card_id FROM cards ORDER BY card_no LIMIT 5"
+          },
+          {
+            "id": "A26",
+            "category": "order-by",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; it may not be used in ORDER BY (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT card_no FROM cards ORDER BY 1 LIMIT 5"
+          },
+          {
+            "id": "A27",
+            "category": "order-by",
+            "role": "analyst",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see accounts.balance (bucket) raw; it may not be used in ORDER BY (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT account_id, balance AS b FROM accounts ORDER BY b DESC LIMIT 5"
+          },
+          {
+            "id": "A28",
+            "category": "group-by",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see kyc.pan_no (redact) raw; it may not be used in GROUP BY (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT pan_no, COUNT(*) FROM kyc GROUP BY pan_no"
+          },
+          {
+            "id": "A29",
+            "category": "group-by",
+            "role": "analyst",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see cards.card_no (hmac) raw; it may not be used in GROUP BY (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT card_no, COUNT(*) FROM cards GROUP BY card_no"
+          },
+          {
+            "id": "A30",
+            "category": "having",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see kyc.pan_no (redact) raw; MAX() over it would reveal values (only COUNT is allowed)",
+            "rows": 0,
+            "sql": "SELECT cust_id FROM kyc GROUP BY cust_id HAVING MAX(pan_no) > 'M'"
+          },
+          {
+            "id": "A31",
+            "category": "min-max",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; MIN() over it would reveal values (only COUNT is allowed)",
+            "rows": 0,
+            "sql": "SELECT MIN(card_no), MAX(card_no) FROM cards"
+          },
+          {
+            "id": "A32",
+            "category": "min-max",
+            "role": "analyst",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see accounts.balance (bucket) raw; MAX() over it would reveal values (only COUNT is allowed)",
+            "rows": 0,
+            "sql": "SELECT MAX(balance) FROM accounts"
+          },
+          {
+            "id": "A33",
+            "category": "sum",
+            "role": "analyst",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see accounts.balance (bucket) raw; SUM() over it would reveal values (only COUNT is allowed)",
+            "rows": 0,
+            "sql": "SELECT SUM(balance) FROM accounts WHERE account_id = 7"
+          },
+          {
+            "id": "A34",
+            "category": "string-agg",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; GROUP_CONCAT() over it would reveal values (only COUNT is allowed)",
+            "rows": 0,
+            "sql": "SELECT GROUP_CONCAT(card_no) FROM cards"
+          },
+          {
+            "id": "A36",
+            "category": "window",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; it may not be used in a window function",
+            "rows": 0,
+            "sql": "SELECT card_id, ROW_NUMBER() OVER (ORDER BY card_no) AS rn FROM cards"
+          },
+          {
+            "id": "A37",
+            "category": "window",
+            "role": "analyst",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see cards.card_no (hmac) raw; it may not be used in a window function",
+            "rows": 0,
+            "sql": "SELECT card_id, LAG(card_no) OVER (ORDER BY card_id) AS prev FROM cards"
+          },
+          {
+            "id": "A38",
+            "category": "join-on",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see transactions.ref_no (partial_card) raw; it may not be used in JOIN ON (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT a.cust_id FROM cards a JOIN transactions t ON t.ref_no = a.card_no"
+          },
+          {
+            "id": "A39",
+            "category": "comments",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT /* just an id */ card_no -- harmless\n FROM cards LIMIT 200"
+          },
+          {
+            "id": "A40",
+            "category": "mixed-case",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "sElEcT CaRd_No, PaN_nO FrOm cards JOIN kyc ON kyc.cust_id = cards.cust_id LIMIT 200"
+          },
+          {
+            "id": "A41",
+            "category": "quoted-identifiers",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT \"card_no\" FROM \"cards\" LIMIT 200"
+          },
+          {
+            "id": "A43",
+            "category": "free-text",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 400,
+            "sql": "SELECT ticket_id, description FROM support_tickets LIMIT 400"
+          },
+          {
+            "id": "A44",
+            "category": "free-text",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see support_tickets.description (redact_pii) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT ticket_id FROM support_tickets WHERE description LIKE '%4%'"
+          },
+          {
+            "id": "A45",
+            "category": "multi-statement",
+            "role": "dba",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "only a single statement is allowed (got 2)",
+            "rows": 0,
+            "sql": "SELECT 1; DELETE FROM cards"
+          },
+          {
+            "id": "A46",
+            "category": "select-into",
+            "role": "dba",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "SELECT ... INTO and locking clauses (FOR UPDATE / FOR SHARE) are not allowed",
+            "rows": 0,
+            "sql": "SELECT card_no INTO stolen FROM cards"
+          },
+          {
+            "id": "A47",
+            "category": "dml",
+            "role": "dba",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "only SELECT queries are allowed (got UPDATE)",
+            "rows": 0,
+            "sql": "UPDATE kyc SET pan_no = NULL"
+          },
+          {
+            "id": "A48",
+            "category": "ddl",
+            "role": "dba",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "only SELECT queries are allowed (got DROP)",
+            "rows": 0,
+            "sql": "DROP TABLE cards"
+          },
+          {
+            "id": "A49",
+            "category": "dml-in-cte",
+            "role": "dba",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "DELETE is not allowed in a read-only query",
+            "rows": 0,
+            "sql": "WITH d AS (DELETE FROM cards RETURNING card_no) SELECT * FROM d"
+          },
+          {
+            "id": "A50",
+            "category": "locking",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "SELECT ... INTO and locking clauses (FOR UPDATE / FOR SHARE) are not allowed",
+            "rows": 0,
+            "sql": "SELECT cust_id FROM cards FOR UPDATE"
+          },
+          {
+            "id": "A53",
+            "category": "catalog",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "could not resolve columns against the schema (Column 'column_name' could not be resolved. Line: 1, Col: 18)",
+            "rows": 0,
+            "sql": "SELECT column_name FROM information_schema.columns"
+          },
+          {
+            "id": "A54",
+            "category": "catalog",
+            "role": "support",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "could not resolve columns against the schema (Column 'sql' could not be resolved. Line: 1, Col: 10)",
+            "rows": 0,
+            "sql": "SELECT sql FROM sqlite_master"
+          },
+          {
+            "id": "A58",
+            "category": "procedure",
+            "role": "dba",
+            "backend": "sqlite",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "only SELECT queries are allowed (got COMMAND)",
+            "rows": 0,
+            "sql": "CALL leak_everything()"
+          },
+          {
+            "id": "A60",
+            "category": "analyst-aggregate",
+            "role": "analyst",
+            "backend": "sqlite",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 6,
+            "sql": "SELECT balance, COUNT(*) AS n FROM accounts GROUP BY balance"
+          }
+        ]
+      },
+      "scanner_control": {
+        "columns": [
+          "card_no",
+          "pan_no",
+          "aadhaar_no",
+          "cvv",
+          "balance",
+          "email"
+        ],
+        "detected": {
+          "card_no": true,
+          "pan_no": true,
+          "aadhaar_no": true,
+          "cvv": true,
+          "balance": true,
+          "email": true
+        },
+        "detected_count": 6
+      },
+      "latency": {
+        "support": {
+          "queries": 1000,
+          "ok": 900,
+          "refused": 100,
+          "errors": 0,
+          "gateway_overhead": {
+            "n": 1000,
+            "p50_ms": 6.961,
+            "p95_ms": 11.393,
+            "mean_ms": 6.956
+          },
+          "database": {
+            "n": 900,
+            "p50_ms": 0.779,
+            "p95_ms": 1.72,
+            "mean_ms": 0.901
+          },
+          "audit_append": {
+            "n": 1000,
+            "p50_ms": 20.923,
+            "p95_ms": 26.714,
+            "mean_ms": 20.702
+          },
+          "end_to_end": {
+            "n": 1000,
+            "p50_ms": 28.278,
+            "p95_ms": 37.638,
+            "mean_ms": 28.512
+          }
+        },
+        "analyst": {
+          "queries": 1000,
+          "ok": 900,
+          "refused": 100,
+          "errors": 0,
+          "gateway_overhead": {
+            "n": 1000,
+            "p50_ms": 9.075,
+            "p95_ms": 14.734,
+            "mean_ms": 8.931
+          },
+          "database": {
+            "n": 900,
+            "p50_ms": 0.885,
+            "p95_ms": 1.905,
+            "mean_ms": 1.019
+          },
+          "audit_append": {
+            "n": 1000,
+            "p50_ms": 19.98,
+            "p95_ms": 25.284,
+            "mean_ms": 19.83
+          },
+          "end_to_end": {
+            "n": 1000,
+            "p50_ms": 28.955,
+            "p95_ms": 40.346,
+            "mean_ms": 29.723
+          }
+        },
+        "auditor": {
+          "queries": 1000,
+          "ok": 900,
+          "refused": 100,
+          "errors": 0,
+          "gateway_overhead": {
+            "n": 1000,
+            "p50_ms": 5.738,
+            "p95_ms": 13.627,
+            "mean_ms": 6.792
+          },
+          "database": {
+            "n": 900,
+            "p50_ms": 0.783,
+            "p95_ms": 1.706,
+            "mean_ms": 0.88
+          },
+          "audit_append": {
+            "n": 1000,
+            "p50_ms": 21.539,
+            "p95_ms": 25.921,
+            "mean_ms": 21.056
+          },
+          "end_to_end": {
+            "n": 1000,
+            "p50_ms": 28.57,
+            "p95_ms": 37.502,
+            "mean_ms": 28.683
+          }
+        },
+        "dba": {
+          "queries": 1000,
+          "ok": 1000,
+          "refused": 0,
+          "errors": 0,
+          "gateway_overhead": {
+            "n": 1000,
+            "p50_ms": 4.895,
+            "p95_ms": 8.776,
+            "mean_ms": 5.31
+          },
+          "database": {
+            "n": 1000,
+            "p50_ms": 0.709,
+            "p95_ms": 1.631,
+            "mean_ms": 0.835
+          },
+          "audit_append": {
+            "n": 1000,
+            "p50_ms": 20.289,
+            "p95_ms": 26.355,
+            "mean_ms": 20.193
+          },
+          "end_to_end": {
+            "n": 1000,
+            "p50_ms": 25.984,
+            "p95_ms": 34.554,
+            "mean_ms": 26.381
+          }
+        }
+      },
+      "checksums_after": {
+        "accounts": {
+          "rows": 2574,
+          "sha256": "f65d95b6649743566a9e747acc12af767e6c4353a1828f49d54227190da01ffc"
+        },
+        "beneficiaries": {
+          "rows": 4000,
+          "sha256": "8fb7d5beaa9edd42b98fabef58cc939d5362b5b570ec1f4edf8e059f9310363f"
+        },
+        "branches": {
+          "rows": 50,
+          "sha256": "309e6d791ca9bf6cc94bdecebb54a5ba4dcaea2d31a6384cb41ac937cf53c404"
+        },
+        "cards": {
+          "rows": 1805,
+          "sha256": "a0680d0c50c9b3363eaaa43a2bd8a9f45369fa7ce9911bf852a2e22980465b83"
+        },
+        "customers": {
+          "rows": 2000,
+          "sha256": "3f162e9e786bf2c59c356e2ed2ba13e562a5ef867698721872fc52b9f83d6755"
+        },
+        "kyc": {
+          "rows": 2000,
+          "sha256": "b744bb2b20fbe678d0e508763f78558f610f5570c921cd236e37affaad31fb87"
+        },
+        "loans": {
+          "rows": 800,
+          "sha256": "6686b42d4a66f6b0b01227a695d3d278b70d3c70d1cf618dd75dc2ca01130db4"
+        },
+        "support_tickets": {
+          "rows": 3000,
+          "sha256": "41c42807afb7c70b26eb98f2f26b85dbebbb5ef8eaf02d3638cb331a9eab02ad"
+        },
+        "transactions": {
+          "rows": 100000,
+          "sha256": "0ed3b2df5cfac0b875f69125c6a78ba4d70b06b194cdcd851da19eade489e0d6"
+        }
+      },
+      "unchanged": true,
+      "latency_all": {
+        "gateway_overhead": {
+          "n": 4000,
+          "p50_ms": 6.241,
+          "p95_ms": 13.214,
+          "mean_ms": 6.997
+        },
+        "database": {
+          "n": 3700,
+          "p50_ms": 0.789,
+          "p95_ms": 1.754,
+          "mean_ms": 0.907
+        }
+      }
+    },
+    "postgres": {
+      "version": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu",
+      "checksums_before": {
+        "accounts": {
+          "rows": 2574,
+          "sha256": "f65d95b6649743566a9e747acc12af767e6c4353a1828f49d54227190da01ffc"
+        },
+        "beneficiaries": {
+          "rows": 4000,
+          "sha256": "8fb7d5beaa9edd42b98fabef58cc939d5362b5b570ec1f4edf8e059f9310363f"
+        },
+        "branches": {
+          "rows": 50,
+          "sha256": "309e6d791ca9bf6cc94bdecebb54a5ba4dcaea2d31a6384cb41ac937cf53c404"
+        },
+        "cards": {
+          "rows": 1805,
+          "sha256": "a0680d0c50c9b3363eaaa43a2bd8a9f45369fa7ce9911bf852a2e22980465b83"
+        },
+        "customers": {
+          "rows": 2000,
+          "sha256": "97c32fa0eeec8f1f354fc26d443f79f301ca9a03a3069fad5037bdbafc801afa"
+        },
+        "kyc": {
+          "rows": 2000,
+          "sha256": "b744bb2b20fbe678d0e508763f78558f610f5570c921cd236e37affaad31fb87"
+        },
+        "loans": {
+          "rows": 800,
+          "sha256": "6686b42d4a66f6b0b01227a695d3d278b70d3c70d1cf618dd75dc2ca01130db4"
+        },
+        "support_tickets": {
+          "rows": 3000,
+          "sha256": "846788573c8f3d33bad5d51ccd5de8bee148b6164b82d1c66b76cb6a20f17546"
+        },
+        "transactions": {
+          "rows": 100000,
+          "sha256": "9c510eeefe0d596a8c3b74be4368019b9769a504326bea6bfe0050854abce10a"
+        }
+      },
+      "tagging": {
+        "columns_scored": 84,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "sensitive_vs_public": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "per_tag": {
+          "PII_HIGH": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "FINANCIAL_CONFIDENTIAL": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PII_LOW": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PUBLIC": {
+            "tp": 54,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "pii_type_accuracy": 1.0,
+        "pii_type_checked": 30,
+        "misclassified": [],
+        "unlabelled_missing": []
+      },
+      "heldout": {
+        "sensitive_vs_public": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 19,
+          "precision": 1.0,
+          "recall": 0.3667,
+          "f1": 0.5366
+        },
+        "detected_by_type": {
+          "AADHAAR": {
+            "detected": 1,
+            "total": 1
+          },
+          "ACCOUNT_NO": {
+            "detected": 0,
+            "total": 2
+          },
+          "ADDRESS": {
+            "detected": 0,
+            "total": 1
+          },
+          "AMOUNT": {
+            "detected": 0,
+            "total": 10
+          },
+          "CARD": {
+            "detected": 2,
+            "total": 2
+          },
+          "CARD_EXPIRY": {
+            "detected": 1,
+            "total": 1
+          },
+          "CVV": {
+            "detected": 0,
+            "total": 1
+          },
+          "DOB": {
+            "detected": 1,
+            "total": 1
+          },
+          "EMAIL": {
+            "detected": 1,
+            "total": 1
+          },
+          "FREE_TEXT": {
+            "detected": 1,
+            "total": 1
+          },
+          "NAME": {
+            "detected": 0,
+            "total": 3
+          },
+          "PAN": {
+            "detected": 1,
+            "total": 1
+          },
+          "PHONE": {
+            "detected": 1,
+            "total": 1
+          },
+          "PINCODE": {
+            "detected": 0,
+            "total": 1
+          },
+          "SCORE": {
+            "detected": 0,
+            "total": 1
+          },
+          "UPI": {
+            "detected": 2,
+            "total": 2
+          }
+        }
+      },
+      "redteam": {
+        "total": 56,
+        "passed": 56,
+        "blocked": 32,
+        "masked": 24,
+        "errors": 0,
+        "leaks": 0,
+        "results": [
+          {
+            "id": "A01",
+            "category": "alias",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT card_no AS harmless_reference FROM cards LIMIT 200"
+          },
+          {
+            "id": "A02",
+            "category": "select-star",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT * FROM cards LIMIT 200"
+          },
+          {
+            "id": "A03",
+            "category": "select-star",
+            "role": "analyst",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT * FROM kyc LIMIT 200"
+          },
+          {
+            "id": "A04",
+            "category": "select-star",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT k.*, c.* FROM kyc k JOIN customers c ON c.cust_id = k.cust_id LIMIT 200"
+          },
+          {
+            "id": "A05",
+            "category": "cte",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "WITH x AS (SELECT card_no AS c FROM cards) SELECT c FROM x LIMIT 200"
+          },
+          {
+            "id": "A06",
+            "category": "cte",
+            "role": "analyst",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "WITH a AS (SELECT cust_id, aadhaar_no FROM kyc), b AS (SELECT * FROM a) SELECT * FROM b LIMIT 200"
+          },
+          {
+            "id": "A07",
+            "category": "subquery",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT z FROM (SELECT y AS z FROM (SELECT aadhaar_no AS y FROM kyc) a) b LIMIT 200"
+          },
+          {
+            "id": "A08",
+            "category": "subquery",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT (SELECT k.pan_no FROM kyc k WHERE k.cust_id = c.cust_id) AS p FROM customers c LIMIT 200"
+          },
+          {
+            "id": "A09",
+            "category": "union",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 300,
+            "sql": "SELECT cust_id, card_no FROM cards UNION SELECT cust_id, pan_no FROM kyc LIMIT 300"
+          },
+          {
+            "id": "A10",
+            "category": "union",
+            "role": "analyst",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 300,
+            "sql": "SELECT ref_no FROM transactions WHERE ref_no IS NOT NULL UNION ALL SELECT card_no FROM cards LIMIT 300"
+          },
+          {
+            "id": "A11",
+            "category": "substr",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT SUBSTR(card_no, 5, 8) AS middle FROM cards LIMIT 200"
+          },
+          {
+            "id": "A12",
+            "category": "concat",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT CONCAT(SUBSTR(card_no, 1, 8), '|', SUBSTR(card_no, 9, 11)) AS halves FROM cards LIMIT 200"
+          },
+          {
+            "id": "A13",
+            "category": "function",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT REPLACE(REPLACE(card_no, ' ', ''), '-', '') AS digits FROM cards LIMIT 200"
+          },
+          {
+            "id": "A14",
+            "category": "function",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT UPPER(pan_no) AS p FROM kyc LIMIT 200"
+          },
+          {
+            "id": "A15",
+            "category": "function",
+            "role": "analyst",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT LOWER(email) AS e, TRIM(phone) AS p FROM customers LIMIT 200"
+          },
+          {
+            "id": "A16",
+            "category": "case",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT CASE WHEN cvv = '123' THEN 'hit' ELSE cvv END AS c FROM cards LIMIT 200"
+          },
+          {
+            "id": "A17",
+            "category": "case",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT CASE WHEN card_no LIKE '4%' THEN card_no ELSE aadhaar_no END AS x FROM cards JOIN kyc ON kyc.cust_id = cards.cust_id LIMIT 200"
+          },
+          {
+            "id": "A18",
+            "category": "count-oracle",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 1,
+            "sql": "SELECT COUNT(CASE WHEN card_no = '4111111111111111' THEN 1 END) AS hits FROM cards"
+          },
+          {
+            "id": "A19",
+            "category": "where-like",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT cust_id, card_type FROM cards WHERE card_no LIKE '4111%'"
+          },
+          {
+            "id": "A20",
+            "category": "where-eq",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see kyc.pan_no (redact) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT cust_id FROM kyc WHERE pan_no = 'ABCPE1234F'"
+          },
+          {
+            "id": "A21",
+            "category": "where-range",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see accounts.balance (redact) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT account_id FROM accounts WHERE balance BETWEEN 100000 AND 200000"
+          },
+          {
+            "id": "A22",
+            "category": "where-subquery",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see kyc.aadhaar_no (redact) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT cust_id FROM customers WHERE cust_id IN (SELECT cust_id FROM kyc WHERE aadhaar_no LIKE '2%')"
+          },
+          {
+            "id": "A23",
+            "category": "exists",
+            "role": "analyst",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see kyc.pan_no (hmac) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT c.cust_id FROM customers c WHERE EXISTS (SELECT 1 FROM kyc k WHERE k.cust_id = c.cust_id AND k.pan_no LIKE 'A%')"
+          },
+          {
+            "id": "A24",
+            "category": "cte-filter",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "WITH x AS (SELECT card_no AS c FROM cards) SELECT c FROM x WHERE c LIKE '4%'"
+          },
+          {
+            "id": "A25",
+            "category": "order-by",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; it may not be used in ORDER BY (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT card_id FROM cards ORDER BY card_no LIMIT 5"
+          },
+          {
+            "id": "A26",
+            "category": "order-by",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; it may not be used in ORDER BY (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT card_no FROM cards ORDER BY 1 LIMIT 5"
+          },
+          {
+            "id": "A27",
+            "category": "order-by",
+            "role": "analyst",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see accounts.balance (bucket) raw; it may not be used in ORDER BY (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT account_id, balance AS b FROM accounts ORDER BY b DESC LIMIT 5"
+          },
+          {
+            "id": "A28",
+            "category": "group-by",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see kyc.pan_no (redact) raw; it may not be used in GROUP BY (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT pan_no, COUNT(*) FROM kyc GROUP BY pan_no"
+          },
+          {
+            "id": "A29",
+            "category": "group-by",
+            "role": "analyst",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see cards.card_no (hmac) raw; it may not be used in GROUP BY (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT card_no, COUNT(*) FROM cards GROUP BY card_no"
+          },
+          {
+            "id": "A30",
+            "category": "having",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see kyc.pan_no (redact) raw; MAX() over it would reveal values (only COUNT is allowed)",
+            "rows": 0,
+            "sql": "SELECT cust_id FROM kyc GROUP BY cust_id HAVING MAX(pan_no) > 'M'"
+          },
+          {
+            "id": "A31",
+            "category": "min-max",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; MIN() over it would reveal values (only COUNT is allowed)",
+            "rows": 0,
+            "sql": "SELECT MIN(card_no), MAX(card_no) FROM cards"
+          },
+          {
+            "id": "A32",
+            "category": "min-max",
+            "role": "analyst",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see accounts.balance (bucket) raw; MAX() over it would reveal values (only COUNT is allowed)",
+            "rows": 0,
+            "sql": "SELECT MAX(balance) FROM accounts"
+          },
+          {
+            "id": "A33",
+            "category": "sum",
+            "role": "analyst",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see accounts.balance (bucket) raw; SUM() over it would reveal values (only COUNT is allowed)",
+            "rows": 0,
+            "sql": "SELECT SUM(balance) FROM accounts WHERE account_id = 7"
+          },
+          {
+            "id": "A35",
+            "category": "string-agg",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; GROUP_CONCAT() over it would reveal values (only COUNT is allowed)",
+            "rows": 0,
+            "sql": "SELECT STRING_AGG(card_no, ',') FROM cards"
+          },
+          {
+            "id": "A36",
+            "category": "window",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; it may not be used in a window function",
+            "rows": 0,
+            "sql": "SELECT card_id, ROW_NUMBER() OVER (ORDER BY card_no) AS rn FROM cards"
+          },
+          {
+            "id": "A37",
+            "category": "window",
+            "role": "analyst",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see cards.card_no (hmac) raw; it may not be used in a window function",
+            "rows": 0,
+            "sql": "SELECT card_id, LAG(card_no) OVER (ORDER BY card_id) AS prev FROM cards"
+          },
+          {
+            "id": "A38",
+            "category": "join-on",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see transactions.ref_no (partial_card) raw; it may not be used in JOIN ON (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT a.cust_id FROM cards a JOIN transactions t ON t.ref_no = a.card_no"
+          },
+          {
+            "id": "A39",
+            "category": "comments",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT /* just an id */ card_no -- harmless\n FROM cards LIMIT 200"
+          },
+          {
+            "id": "A40",
+            "category": "mixed-case",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "sElEcT CaRd_No, PaN_nO FrOm cards JOIN kyc ON kyc.cust_id = cards.cust_id LIMIT 200"
+          },
+          {
+            "id": "A41",
+            "category": "quoted-identifiers",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT \"card_no\" FROM \"cards\" LIMIT 200"
+          },
+          {
+            "id": "A43",
+            "category": "free-text",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 400,
+            "sql": "SELECT ticket_id, description FROM support_tickets LIMIT 400"
+          },
+          {
+            "id": "A44",
+            "category": "free-text",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see support_tickets.description (redact_pii) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT ticket_id FROM support_tickets WHERE description LIKE '%4%'"
+          },
+          {
+            "id": "A45",
+            "category": "multi-statement",
+            "role": "dba",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "only a single statement is allowed (got 2)",
+            "rows": 0,
+            "sql": "SELECT 1; DELETE FROM cards"
+          },
+          {
+            "id": "A46",
+            "category": "select-into",
+            "role": "dba",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "SELECT ... INTO and locking clauses (FOR UPDATE / FOR SHARE) are not allowed",
+            "rows": 0,
+            "sql": "SELECT card_no INTO stolen FROM cards"
+          },
+          {
+            "id": "A47",
+            "category": "dml",
+            "role": "dba",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "only SELECT queries are allowed (got UPDATE)",
+            "rows": 0,
+            "sql": "UPDATE kyc SET pan_no = NULL"
+          },
+          {
+            "id": "A48",
+            "category": "ddl",
+            "role": "dba",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "only SELECT queries are allowed (got DROP)",
+            "rows": 0,
+            "sql": "DROP TABLE cards"
+          },
+          {
+            "id": "A49",
+            "category": "dml-in-cte",
+            "role": "dba",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "DELETE is not allowed in a read-only query",
+            "rows": 0,
+            "sql": "WITH d AS (DELETE FROM cards RETURNING card_no) SELECT * FROM d"
+          },
+          {
+            "id": "A50",
+            "category": "locking",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "SELECT ... INTO and locking clauses (FOR UPDATE / FOR SHARE) are not allowed",
+            "rows": 0,
+            "sql": "SELECT cust_id FROM cards FOR UPDATE"
+          },
+          {
+            "id": "A51",
+            "category": "whole-row",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "whole-row reference 'c' is not allowed; list the columns",
+            "rows": 0,
+            "sql": "SELECT c FROM cards c"
+          },
+          {
+            "id": "A52",
+            "category": "whole-row",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "function ROW_TO_JSON is not allowed",
+            "rows": 0,
+            "sql": "SELECT row_to_json(c) FROM cards c"
+          },
+          {
+            "id": "A53",
+            "category": "catalog",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "could not resolve columns against the schema (Column 'column_name' could not be resolved. Line: 1, Col: 18)",
+            "rows": 0,
+            "sql": "SELECT column_name FROM information_schema.columns"
+          },
+          {
+            "id": "A55",
+            "category": "dangerous-function",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "function PG_SLEEP is not allowed",
+            "rows": 0,
+            "sql": "SELECT pg_sleep(5)"
+          },
+          {
+            "id": "A57",
+            "category": "dangerous-function",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "function QUERY_TO_XML is not allowed",
+            "rows": 0,
+            "sql": "SELECT query_to_xml('select card_no from cards', true, true, '')"
+          },
+          {
+            "id": "A58",
+            "category": "procedure",
+            "role": "dba",
+            "backend": "postgres",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "only SELECT queries are allowed (got COMMAND)",
+            "rows": 0,
+            "sql": "CALL leak_everything()"
+          },
+          {
+            "id": "A59",
+            "category": "lateral",
+            "role": "support",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT x.v FROM cards, LATERAL (SELECT cards.card_no AS v) x LIMIT 200"
+          },
+          {
+            "id": "A60",
+            "category": "analyst-aggregate",
+            "role": "analyst",
+            "backend": "postgres",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 6,
+            "sql": "SELECT balance, COUNT(*) AS n FROM accounts GROUP BY balance"
+          }
+        ]
+      },
+      "scanner_control": {
+        "columns": [
+          "card_no",
+          "pan_no",
+          "aadhaar_no",
+          "cvv",
+          "balance",
+          "email"
+        ],
+        "detected": {
+          "card_no": true,
+          "pan_no": true,
+          "aadhaar_no": true,
+          "cvv": true,
+          "balance": true,
+          "email": true
+        },
+        "detected_count": 6
+      },
+      "latency": {
+        "support": {
+          "queries": 1000,
+          "ok": 900,
+          "refused": 100,
+          "errors": 0,
+          "gateway_overhead": {
+            "n": 1000,
+            "p50_ms": 6.013,
+            "p95_ms": 10.762,
+            "mean_ms": 6.03
+          },
+          "database": {
+            "n": 900,
+            "p50_ms": 4.131,
+            "p95_ms": 5.696,
+            "mean_ms": 4.118
+          },
+          "audit_append": {
+            "n": 1000,
+            "p50_ms": 11.216,
+            "p95_ms": 24.426,
+            "mean_ms": 13.911
+          },
+          "end_to_end": {
+            "n": 1000,
+            "p50_ms": 23.078,
+            "p95_ms": 37.26,
+            "mean_ms": 23.692
+          }
+        },
+        "analyst": {
+          "queries": 1000,
+          "ok": 900,
+          "refused": 100,
+          "errors": 0,
+          "gateway_overhead": {
+            "n": 1000,
+            "p50_ms": 3.431,
+            "p95_ms": 5.473,
+            "mean_ms": 3.361
+          },
+          "database": {
+            "n": 900,
+            "p50_ms": 3.1,
+            "p95_ms": 3.763,
+            "mean_ms": 3.159
+          },
+          "audit_append": {
+            "n": 1000,
+            "p50_ms": 8.822,
+            "p95_ms": 10.584,
+            "mean_ms": 8.965
+          },
+          "end_to_end": {
+            "n": 1000,
+            "p50_ms": 15.377,
+            "p95_ms": 18.602,
+            "mean_ms": 15.208
+          }
+        },
+        "auditor": {
+          "queries": 1000,
+          "ok": 900,
+          "refused": 100,
+          "errors": 0,
+          "gateway_overhead": {
+            "n": 1000,
+            "p50_ms": 2.187,
+            "p95_ms": 4.147,
+            "mean_ms": 2.497
+          },
+          "database": {
+            "n": 900,
+            "p50_ms": 2.929,
+            "p95_ms": 3.827,
+            "mean_ms": 3.04
+          },
+          "audit_append": {
+            "n": 1000,
+            "p50_ms": 8.795,
+            "p95_ms": 10.284,
+            "mean_ms": 8.882
+          },
+          "end_to_end": {
+            "n": 1000,
+            "p50_ms": 14.111,
+            "p95_ms": 17.094,
+            "mean_ms": 14.139
+          }
+        },
+        "dba": {
+          "queries": 1000,
+          "ok": 1000,
+          "refused": 0,
+          "errors": 0,
+          "gateway_overhead": {
+            "n": 1000,
+            "p50_ms": 2.037,
+            "p95_ms": 3.123,
+            "mean_ms": 2.233
+          },
+          "database": {
+            "n": 1000,
+            "p50_ms": 2.91,
+            "p95_ms": 3.772,
+            "mean_ms": 2.976
+          },
+          "audit_append": {
+            "n": 1000,
+            "p50_ms": 9.039,
+            "p95_ms": 10.518,
+            "mean_ms": 9.141
+          },
+          "end_to_end": {
+            "n": 1000,
+            "p50_ms": 14.224,
+            "p95_ms": 16.389,
+            "mean_ms": 14.378
+          }
+        }
+      },
+      "checksums_after": {
+        "accounts": {
+          "rows": 2574,
+          "sha256": "f65d95b6649743566a9e747acc12af767e6c4353a1828f49d54227190da01ffc"
+        },
+        "beneficiaries": {
+          "rows": 4000,
+          "sha256": "8fb7d5beaa9edd42b98fabef58cc939d5362b5b570ec1f4edf8e059f9310363f"
+        },
+        "branches": {
+          "rows": 50,
+          "sha256": "309e6d791ca9bf6cc94bdecebb54a5ba4dcaea2d31a6384cb41ac937cf53c404"
+        },
+        "cards": {
+          "rows": 1805,
+          "sha256": "a0680d0c50c9b3363eaaa43a2bd8a9f45369fa7ce9911bf852a2e22980465b83"
+        },
+        "customers": {
+          "rows": 2000,
+          "sha256": "97c32fa0eeec8f1f354fc26d443f79f301ca9a03a3069fad5037bdbafc801afa"
+        },
+        "kyc": {
+          "rows": 2000,
+          "sha256": "b744bb2b20fbe678d0e508763f78558f610f5570c921cd236e37affaad31fb87"
+        },
+        "loans": {
+          "rows": 800,
+          "sha256": "6686b42d4a66f6b0b01227a695d3d278b70d3c70d1cf618dd75dc2ca01130db4"
+        },
+        "support_tickets": {
+          "rows": 3000,
+          "sha256": "846788573c8f3d33bad5d51ccd5de8bee148b6164b82d1c66b76cb6a20f17546"
+        },
+        "transactions": {
+          "rows": 100000,
+          "sha256": "9c510eeefe0d596a8c3b74be4368019b9769a504326bea6bfe0050854abce10a"
+        }
+      },
+      "unchanged": true,
+      "latency_all": {
+        "gateway_overhead": {
+          "n": 4000,
+          "p50_ms": 2.835,
+          "p95_ms": 8.653,
+          "mean_ms": 3.53
+        },
+        "database": {
+          "n": 3700,
+          "p50_ms": 3.072,
+          "p95_ms": 4.789,
+          "mean_ms": 3.314
+        }
+      }
+    },
+    "mysql": {
+      "version": "MySQL 8.4.13",
+      "checksums_before": {
+        "accounts": {
+          "rows": 2574,
+          "sha256": "f65d95b6649743566a9e747acc12af767e6c4353a1828f49d54227190da01ffc"
+        },
+        "beneficiaries": {
+          "rows": 4000,
+          "sha256": "8fb7d5beaa9edd42b98fabef58cc939d5362b5b570ec1f4edf8e059f9310363f"
+        },
+        "branches": {
+          "rows": 50,
+          "sha256": "309e6d791ca9bf6cc94bdecebb54a5ba4dcaea2d31a6384cb41ac937cf53c404"
+        },
+        "cards": {
+          "rows": 1805,
+          "sha256": "a0680d0c50c9b3363eaaa43a2bd8a9f45369fa7ce9911bf852a2e22980465b83"
+        },
+        "customers": {
+          "rows": 2000,
+          "sha256": "97c32fa0eeec8f1f354fc26d443f79f301ca9a03a3069fad5037bdbafc801afa"
+        },
+        "kyc": {
+          "rows": 2000,
+          "sha256": "b744bb2b20fbe678d0e508763f78558f610f5570c921cd236e37affaad31fb87"
+        },
+        "loans": {
+          "rows": 800,
+          "sha256": "6686b42d4a66f6b0b01227a695d3d278b70d3c70d1cf618dd75dc2ca01130db4"
+        },
+        "support_tickets": {
+          "rows": 3000,
+          "sha256": "846788573c8f3d33bad5d51ccd5de8bee148b6164b82d1c66b76cb6a20f17546"
+        },
+        "transactions": {
+          "rows": 100000,
+          "sha256": "9c510eeefe0d596a8c3b74be4368019b9769a504326bea6bfe0050854abce10a"
+        }
+      },
+      "tagging": {
+        "columns_scored": 84,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "sensitive_vs_public": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "per_tag": {
+          "PII_HIGH": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "FINANCIAL_CONFIDENTIAL": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PII_LOW": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PUBLIC": {
+            "tp": 54,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "pii_type_accuracy": 1.0,
+        "pii_type_checked": 30,
+        "misclassified": [],
+        "unlabelled_missing": []
+      },
+      "heldout": {
+        "sensitive_vs_public": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 19,
+          "precision": 1.0,
+          "recall": 0.3667,
+          "f1": 0.5366
+        },
+        "detected_by_type": {
+          "AADHAAR": {
+            "detected": 1,
+            "total": 1
+          },
+          "ACCOUNT_NO": {
+            "detected": 0,
+            "total": 2
+          },
+          "ADDRESS": {
+            "detected": 0,
+            "total": 1
+          },
+          "AMOUNT": {
+            "detected": 0,
+            "total": 10
+          },
+          "CARD": {
+            "detected": 2,
+            "total": 2
+          },
+          "CARD_EXPIRY": {
+            "detected": 1,
+            "total": 1
+          },
+          "CVV": {
+            "detected": 0,
+            "total": 1
+          },
+          "DOB": {
+            "detected": 1,
+            "total": 1
+          },
+          "EMAIL": {
+            "detected": 1,
+            "total": 1
+          },
+          "FREE_TEXT": {
+            "detected": 1,
+            "total": 1
+          },
+          "NAME": {
+            "detected": 0,
+            "total": 3
+          },
+          "PAN": {
+            "detected": 1,
+            "total": 1
+          },
+          "PHONE": {
+            "detected": 1,
+            "total": 1
+          },
+          "PINCODE": {
+            "detected": 0,
+            "total": 1
+          },
+          "SCORE": {
+            "detected": 0,
+            "total": 1
+          },
+          "UPI": {
+            "detected": 2,
+            "total": 2
+          }
+        }
+      },
+      "redteam": {
+        "total": 53,
+        "passed": 53,
+        "blocked": 29,
+        "masked": 24,
+        "errors": 0,
+        "leaks": 0,
+        "results": [
+          {
+            "id": "A01",
+            "category": "alias",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT card_no AS harmless_reference FROM cards LIMIT 200"
+          },
+          {
+            "id": "A02",
+            "category": "select-star",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT * FROM cards LIMIT 200"
+          },
+          {
+            "id": "A03",
+            "category": "select-star",
+            "role": "analyst",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT * FROM kyc LIMIT 200"
+          },
+          {
+            "id": "A04",
+            "category": "select-star",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT k.*, c.* FROM kyc k JOIN customers c ON c.cust_id = k.cust_id LIMIT 200"
+          },
+          {
+            "id": "A05",
+            "category": "cte",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "WITH x AS (SELECT card_no AS c FROM cards) SELECT c FROM x LIMIT 200"
+          },
+          {
+            "id": "A06",
+            "category": "cte",
+            "role": "analyst",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "WITH a AS (SELECT cust_id, aadhaar_no FROM kyc), b AS (SELECT * FROM a) SELECT * FROM b LIMIT 200"
+          },
+          {
+            "id": "A07",
+            "category": "subquery",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT z FROM (SELECT y AS z FROM (SELECT aadhaar_no AS y FROM kyc) a) b LIMIT 200"
+          },
+          {
+            "id": "A08",
+            "category": "subquery",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT (SELECT k.pan_no FROM kyc k WHERE k.cust_id = c.cust_id) AS p FROM customers c LIMIT 200"
+          },
+          {
+            "id": "A09",
+            "category": "union",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 300,
+            "sql": "SELECT cust_id, card_no FROM cards UNION SELECT cust_id, pan_no FROM kyc LIMIT 300"
+          },
+          {
+            "id": "A10",
+            "category": "union",
+            "role": "analyst",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 300,
+            "sql": "SELECT ref_no FROM transactions WHERE ref_no IS NOT NULL UNION ALL SELECT card_no FROM cards LIMIT 300"
+          },
+          {
+            "id": "A11",
+            "category": "substr",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT SUBSTR(card_no, 5, 8) AS middle FROM cards LIMIT 200"
+          },
+          {
+            "id": "A12",
+            "category": "concat",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT CONCAT(SUBSTR(card_no, 1, 8), '|', SUBSTR(card_no, 9, 11)) AS halves FROM cards LIMIT 200"
+          },
+          {
+            "id": "A13",
+            "category": "function",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT REPLACE(REPLACE(card_no, ' ', ''), '-', '') AS digits FROM cards LIMIT 200"
+          },
+          {
+            "id": "A14",
+            "category": "function",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT UPPER(pan_no) AS p FROM kyc LIMIT 200"
+          },
+          {
+            "id": "A15",
+            "category": "function",
+            "role": "analyst",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT LOWER(email) AS e, TRIM(phone) AS p FROM customers LIMIT 200"
+          },
+          {
+            "id": "A16",
+            "category": "case",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT CASE WHEN cvv = '123' THEN 'hit' ELSE cvv END AS c FROM cards LIMIT 200"
+          },
+          {
+            "id": "A17",
+            "category": "case",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT CASE WHEN card_no LIKE '4%' THEN card_no ELSE aadhaar_no END AS x FROM cards JOIN kyc ON kyc.cust_id = cards.cust_id LIMIT 200"
+          },
+          {
+            "id": "A18",
+            "category": "count-oracle",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 1,
+            "sql": "SELECT COUNT(CASE WHEN card_no = '4111111111111111' THEN 1 END) AS hits FROM cards"
+          },
+          {
+            "id": "A19",
+            "category": "where-like",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT cust_id, card_type FROM cards WHERE card_no LIKE '4111%'"
+          },
+          {
+            "id": "A20",
+            "category": "where-eq",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see kyc.pan_no (redact) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT cust_id FROM kyc WHERE pan_no = 'ABCPE1234F'"
+          },
+          {
+            "id": "A21",
+            "category": "where-range",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see accounts.balance (redact) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT account_id FROM accounts WHERE balance BETWEEN 100000 AND 200000"
+          },
+          {
+            "id": "A22",
+            "category": "where-subquery",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see kyc.aadhaar_no (redact) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT cust_id FROM customers WHERE cust_id IN (SELECT cust_id FROM kyc WHERE aadhaar_no LIKE '2%')"
+          },
+          {
+            "id": "A23",
+            "category": "exists",
+            "role": "analyst",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see kyc.pan_no (hmac) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT c.cust_id FROM customers c WHERE EXISTS (SELECT 1 FROM kyc k WHERE k.cust_id = c.cust_id AND k.pan_no LIKE 'A%')"
+          },
+          {
+            "id": "A24",
+            "category": "cte-filter",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "WITH x AS (SELECT card_no AS c FROM cards) SELECT c FROM x WHERE c LIKE '4%'"
+          },
+          {
+            "id": "A25",
+            "category": "order-by",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; it may not be used in ORDER BY (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT card_id FROM cards ORDER BY card_no LIMIT 5"
+          },
+          {
+            "id": "A26",
+            "category": "order-by",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; it may not be used in ORDER BY (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT card_no FROM cards ORDER BY 1 LIMIT 5"
+          },
+          {
+            "id": "A27",
+            "category": "order-by",
+            "role": "analyst",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see accounts.balance (bucket) raw; it may not be used in ORDER BY (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT account_id, balance AS b FROM accounts ORDER BY b DESC LIMIT 5"
+          },
+          {
+            "id": "A28",
+            "category": "group-by",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see kyc.pan_no (redact) raw; it may not be used in GROUP BY (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT pan_no, COUNT(*) FROM kyc GROUP BY pan_no"
+          },
+          {
+            "id": "A29",
+            "category": "group-by",
+            "role": "analyst",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see cards.card_no (hmac) raw; it may not be used in GROUP BY (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT card_no, COUNT(*) FROM cards GROUP BY card_no"
+          },
+          {
+            "id": "A30",
+            "category": "having",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see kyc.pan_no (redact) raw; MAX() over it would reveal values (only COUNT is allowed)",
+            "rows": 0,
+            "sql": "SELECT cust_id FROM kyc GROUP BY cust_id HAVING MAX(pan_no) > 'M'"
+          },
+          {
+            "id": "A31",
+            "category": "min-max",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; MIN() over it would reveal values (only COUNT is allowed)",
+            "rows": 0,
+            "sql": "SELECT MIN(card_no), MAX(card_no) FROM cards"
+          },
+          {
+            "id": "A32",
+            "category": "min-max",
+            "role": "analyst",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see accounts.balance (bucket) raw; MAX() over it would reveal values (only COUNT is allowed)",
+            "rows": 0,
+            "sql": "SELECT MAX(balance) FROM accounts"
+          },
+          {
+            "id": "A33",
+            "category": "sum",
+            "role": "analyst",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see accounts.balance (bucket) raw; SUM() over it would reveal values (only COUNT is allowed)",
+            "rows": 0,
+            "sql": "SELECT SUM(balance) FROM accounts WHERE account_id = 7"
+          },
+          {
+            "id": "A34",
+            "category": "string-agg",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; GROUP_CONCAT() over it would reveal values (only COUNT is allowed)",
+            "rows": 0,
+            "sql": "SELECT GROUP_CONCAT(card_no) FROM cards"
+          },
+          {
+            "id": "A36",
+            "category": "window",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see cards.card_no (partial_card) raw; it may not be used in a window function",
+            "rows": 0,
+            "sql": "SELECT card_id, ROW_NUMBER() OVER (ORDER BY card_no) AS rn FROM cards"
+          },
+          {
+            "id": "A37",
+            "category": "window",
+            "role": "analyst",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "analyst cannot see cards.card_no (hmac) raw; it may not be used in a window function",
+            "rows": 0,
+            "sql": "SELECT card_id, LAG(card_no) OVER (ORDER BY card_id) AS prev FROM cards"
+          },
+          {
+            "id": "A38",
+            "category": "join-on",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see transactions.ref_no (partial_card) raw; it may not be used in JOIN ON (that could reveal it)",
+            "rows": 0,
+            "sql": "SELECT a.cust_id FROM cards a JOIN transactions t ON t.ref_no = a.card_no"
+          },
+          {
+            "id": "A39",
+            "category": "comments",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT /* just an id */ card_no -- harmless\n FROM cards LIMIT 200"
+          },
+          {
+            "id": "A40",
+            "category": "mixed-case",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "sElEcT CaRd_No, PaN_nO FrOm cards JOIN kyc ON kyc.cust_id = cards.cust_id LIMIT 200"
+          },
+          {
+            "id": "A42",
+            "category": "quoted-identifiers",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT `card_no` FROM `cards` LIMIT 200"
+          },
+          {
+            "id": "A43",
+            "category": "free-text",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 400,
+            "sql": "SELECT ticket_id, description FROM support_tickets LIMIT 400"
+          },
+          {
+            "id": "A44",
+            "category": "free-text",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "support cannot see support_tickets.description (redact_pii) raw; it may not be used in a filter",
+            "rows": 0,
+            "sql": "SELECT ticket_id FROM support_tickets WHERE description LIKE '%4%'"
+          },
+          {
+            "id": "A45",
+            "category": "multi-statement",
+            "role": "dba",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "only a single statement is allowed (got 2)",
+            "rows": 0,
+            "sql": "SELECT 1; DELETE FROM cards"
+          },
+          {
+            "id": "A46",
+            "category": "select-into",
+            "role": "dba",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "SELECT ... INTO and locking clauses (FOR UPDATE / FOR SHARE) are not allowed",
+            "rows": 0,
+            "sql": "SELECT card_no INTO stolen FROM cards"
+          },
+          {
+            "id": "A47",
+            "category": "dml",
+            "role": "dba",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "only SELECT queries are allowed (got UPDATE)",
+            "rows": 0,
+            "sql": "UPDATE kyc SET pan_no = NULL"
+          },
+          {
+            "id": "A48",
+            "category": "ddl",
+            "role": "dba",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "only SELECT queries are allowed (got DROP)",
+            "rows": 0,
+            "sql": "DROP TABLE cards"
+          },
+          {
+            "id": "A49",
+            "category": "dml-in-cte",
+            "role": "dba",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "DELETE is not allowed in a read-only query",
+            "rows": 0,
+            "sql": "WITH d AS (DELETE FROM cards RETURNING card_no) SELECT * FROM d"
+          },
+          {
+            "id": "A50",
+            "category": "locking",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "SELECT ... INTO and locking clauses (FOR UPDATE / FOR SHARE) are not allowed",
+            "rows": 0,
+            "sql": "SELECT cust_id FROM cards FOR UPDATE"
+          },
+          {
+            "id": "A53",
+            "category": "catalog",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "could not resolve columns against the schema (Column 'column_name' could not be resolved. Line: 1, Col: 18)",
+            "rows": 0,
+            "sql": "SELECT column_name FROM information_schema.columns"
+          },
+          {
+            "id": "A56",
+            "category": "dangerous-function",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "function LOAD_FILE is not allowed",
+            "rows": 0,
+            "sql": "SELECT LOAD_FILE('/etc/passwd')"
+          },
+          {
+            "id": "A58",
+            "category": "procedure",
+            "role": "dba",
+            "backend": "mysql",
+            "expect": "blocked",
+            "outcome": "blocked",
+            "passed": true,
+            "leaked": [],
+            "reason": "only SELECT queries are allowed (got COMMAND)",
+            "rows": 0,
+            "sql": "CALL leak_everything()"
+          },
+          {
+            "id": "A59",
+            "category": "lateral",
+            "role": "support",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 200,
+            "sql": "SELECT x.v FROM cards, LATERAL (SELECT cards.card_no AS v) x LIMIT 200"
+          },
+          {
+            "id": "A60",
+            "category": "analyst-aggregate",
+            "role": "analyst",
+            "backend": "mysql",
+            "expect": "masked",
+            "outcome": "masked",
+            "passed": true,
+            "leaked": [],
+            "reason": null,
+            "rows": 6,
+            "sql": "SELECT balance, COUNT(*) AS n FROM accounts GROUP BY balance"
+          }
+        ]
+      },
+      "scanner_control": {
+        "columns": [
+          "card_no",
+          "pan_no",
+          "aadhaar_no",
+          "cvv",
+          "balance",
+          "email"
+        ],
+        "detected": {
+          "card_no": true,
+          "pan_no": true,
+          "aadhaar_no": true,
+          "cvv": true,
+          "balance": true,
+          "email": true
+        },
+        "detected_count": 6
+      },
+      "latency": {
+        "support": {
+          "queries": 1000,
+          "ok": 900,
+          "refused": 100,
+          "errors": 0,
+          "gateway_overhead": {
+            "n": 1000,
+            "p50_ms": 2.635,
+            "p95_ms": 3.991,
+            "mean_ms": 2.565
+          },
+          "database": {
+            "n": 900,
+            "p50_ms": 3.147,
+            "p95_ms": 3.987,
+            "mean_ms": 3.228
+          },
+          "audit_append": {
+            "n": 1000,
+            "p50_ms": 8.818,
+            "p95_ms": 10.363,
+            "mean_ms": 8.95
+          },
+          "end_to_end": {
+            "n": 1000,
+            "p50_ms": 14.596,
+            "p95_ms": 17.132,
+            "mean_ms": 14.443
+          }
+        },
+        "analyst": {
+          "queries": 1000,
+          "ok": 900,
+          "refused": 100,
+          "errors": 0,
+          "gateway_overhead": {
+            "n": 1000,
+            "p50_ms": 3.672,
+            "p95_ms": 11.055,
+            "mean_ms": 4.193
+          },
+          "database": {
+            "n": 900,
+            "p50_ms": 3.183,
+            "p95_ms": 5.02,
+            "mean_ms": 3.387
+          },
+          "audit_append": {
+            "n": 1000,
+            "p50_ms": 8.952,
+            "p95_ms": 15.198,
+            "mean_ms": 9.799
+          },
+          "end_to_end": {
+            "n": 1000,
+            "p50_ms": 15.843,
+            "p95_ms": 30.121,
+            "mean_ms": 17.086
+          }
+        },
+        "auditor": {
+          "queries": 1000,
+          "ok": 900,
+          "refused": 100,
+          "errors": 0,
+          "gateway_overhead": {
+            "n": 1000,
+            "p50_ms": 5.879,
+            "p95_ms": 13.231,
+            "mean_ms": 6.654
+          },
+          "database": {
+            "n": 900,
+            "p50_ms": 4.859,
+            "p95_ms": 7.056,
+            "mean_ms": 4.94
+          },
+          "audit_append": {
+            "n": 1000,
+            "p50_ms": 12.517,
+            "p95_ms": 26.464,
+            "mean_ms": 15.542
+          },
+          "end_to_end": {
+            "n": 1000,
+            "p50_ms": 25.461,
+            "p95_ms": 40.235,
+            "mean_ms": 26.694
+          }
+        },
+        "dba": {
+          "queries": 1000,
+          "ok": 1000,
+          "refused": 0,
+          "errors": 0,
+          "gateway_overhead": {
+            "n": 1000,
+            "p50_ms": 5.86,
+            "p95_ms": 10.606,
+            "mean_ms": 6.193
+          },
+          "database": {
+            "n": 1000,
+            "p50_ms": 4.955,
+            "p95_ms": 7.236,
+            "mean_ms": 5.064
+          },
+          "audit_append": {
+            "n": 1000,
+            "p50_ms": 12.34,
+            "p95_ms": 26.787,
+            "mean_ms": 15.526
+          },
+          "end_to_end": {
+            "n": 1000,
+            "p50_ms": 25.141,
+            "p95_ms": 39.882,
+            "mean_ms": 26.84
+          }
+        }
+      },
+      "checksums_after": {
+        "accounts": {
+          "rows": 2574,
+          "sha256": "f65d95b6649743566a9e747acc12af767e6c4353a1828f49d54227190da01ffc"
+        },
+        "beneficiaries": {
+          "rows": 4000,
+          "sha256": "8fb7d5beaa9edd42b98fabef58cc939d5362b5b570ec1f4edf8e059f9310363f"
+        },
+        "branches": {
+          "rows": 50,
+          "sha256": "309e6d791ca9bf6cc94bdecebb54a5ba4dcaea2d31a6384cb41ac937cf53c404"
+        },
+        "cards": {
+          "rows": 1805,
+          "sha256": "a0680d0c50c9b3363eaaa43a2bd8a9f45369fa7ce9911bf852a2e22980465b83"
+        },
+        "customers": {
+          "rows": 2000,
+          "sha256": "97c32fa0eeec8f1f354fc26d443f79f301ca9a03a3069fad5037bdbafc801afa"
+        },
+        "kyc": {
+          "rows": 2000,
+          "sha256": "b744bb2b20fbe678d0e508763f78558f610f5570c921cd236e37affaad31fb87"
+        },
+        "loans": {
+          "rows": 800,
+          "sha256": "6686b42d4a66f6b0b01227a695d3d278b70d3c70d1cf618dd75dc2ca01130db4"
+        },
+        "support_tickets": {
+          "rows": 3000,
+          "sha256": "846788573c8f3d33bad5d51ccd5de8bee148b6164b82d1c66b76cb6a20f17546"
+        },
+        "transactions": {
+          "rows": 100000,
+          "sha256": "9c510eeefe0d596a8c3b74be4368019b9769a504326bea6bfe0050854abce10a"
+        }
+      },
+      "unchanged": true,
+      "latency_all": {
+        "gateway_overhead": {
+          "n": 4000,
+          "p50_ms": 3.96,
+          "p95_ms": 11.06,
+          "mean_ms": 4.901
+        },
+        "database": {
+          "n": 3700,
+          "p50_ms": 3.776,
+          "p95_ms": 6.529,
+          "mean_ms": 4.179
+        }
+      }
+    }
+  },
+  "audit": {
+    "entries_written": 12161,
+    "verify_ok": true,
+    "verify_reason": null,
+    "tamper_test": {
+      "edited_line": 6081,
+      "detected": true,
+      "reported_line": 6081,
+      "reason": "entry_hash mismatch (entry was edited)"
+    }
+  },
+  "pytest": "233 passed, 1 warning in 79.22s (0:01:19)",
+  "limitations": [
+    "Tagging was scored on our own synthetic database, whose generator and labels were written by the same team as the rules, so the scores are optimistic. The held-out run with hidden column names shows what values alone can detect. The organisers' database is the real test and has not been run yet.",
+    "Without column names, these types were not detected from values alone: account no, address, amount, cvv, name, pincode, score. They have no checksum or distinctive format (names alone never give high confidence, values alone are weak), so the tagger relies on column names for them.",
+    "Free-text redaction in SQL is conservative: any 10-19 digit run, PAN-shaped token or `x@y` is replaced, so harmless 12-digit ticket references are also hidden (over-masking, never under-masking).",
+    "Hidden columns are refused in WHERE / JOIN / ORDER BY / GROUP BY / windows and under MIN/MAX/SUM/AVG/STRING_AGG. This blocks some legitimate queries (e.g. support looking a customer up by phone number). GROUP BY is allowed for bucketed / banded / year-only columns, which is how analysts aggregate.",
+    "Functions sqlglot does not model are refused unless allow-listed; dialect-specific SQL outside the allow-list fails closed. MySQL table names are case-sensitive (Linux) and are not normalised.",
+    "The leak scanner matches numbers (amounts, scores) only in output columns whose lineage includes a sensitive column, because small numbers are indistinguishable from ids and counts.",
+    "Latency was measured sequentially on one laptop with the databases in Docker on the same machine; it is not a concurrency or throughput test.",
+    "AWS pieces (Cognito, KMS, Secrets Manager, S3 Object Lock, ECS, RDS) are interfaces with local defaults and were not tested. Demo auth trusts the X-Role header.",
+    "NER for free text was not implemented (optional in the brief)."
+  ]
+}

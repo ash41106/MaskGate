@@ -111,3 +111,14 @@ CREATE TABLE loans (
     status             VARCHAR(12),
     disbursed_on       DATE
 );
+
+-- Indexes on foreign keys (as a real core-banking schema would have)
+CREATE INDEX ix_customers_branch ON customers (branch_id);
+CREATE INDEX ix_kyc_cust ON kyc (cust_id);
+CREATE INDEX ix_accounts_cust ON accounts (cust_id);
+CREATE INDEX ix_cards_cust ON cards (cust_id);
+CREATE INDEX ix_cards_account ON cards (account_id);
+CREATE INDEX ix_txn_account ON transactions (account_id);
+CREATE INDEX ix_tickets_cust ON support_tickets (cust_id);
+CREATE INDEX ix_benef_cust ON beneficiaries (cust_id);
+CREATE INDEX ix_loans_cust ON loans (cust_id);

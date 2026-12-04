@@ -10,3 +10,5 @@ build/
 dist/
 results/audit*.jsonl
 results/_tmp*
+results/bench_audit.jsonl
+results/*.lock
