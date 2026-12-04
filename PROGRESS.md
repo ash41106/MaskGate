@@ -25,7 +25,7 @@ the code; anything not yet measured says so.
 | 7 | Gateway, CLI, API, Postman collection | Done |
 | 8 | Streamlit UI | Done |
 | 9 | Benchmark, report, worked example | Done |
-| 10 | README | To do |
+| 10 | README | Done |
 
 ## Step log
 
@@ -198,7 +198,17 @@ the code; anything not yet measured says so.
 - `deploy/aws/README.md`: AWS design only (KMS, S3 Object Lock, Cognito, Secrets Manager, RDS, ECS), marked not
   deployed and not tested.
 
-### Next: step 10 (README)
-- README.md: problem, Mermaid architecture, 5-minute quick start (`python tasks.py demo`), CLI / API / UI usage,
-  how to point at the organisers' database (`MASKGATE_*_URL`, `maskgate tag --url`), AWS mapping, results links,
-  limitations.
+### Step 10: README (done)
+- `README.md`: animated SVG banner (`docs/assets/banner.svg`: the same row flips between the dba and support
+  views), badges with the measured results, jump-nav, a "one record, four roles" table built from the real
+  customer-42 output in `results/worked_example.md`, feature cards, styled Mermaid flowchart + sequence diagram,
+  a policy table, quick start, results table, collapsible CLI / API / UI / organisers'-database sections,
+  a screenshot gallery, AWS mapping, limitations and FAQ.
+- The badge numbers are hand-copied from `results/report.md` (2026-12-04 run). **If you rerun the benchmark, update the
+  badges and the results table** (or check that they still match).
+
+## Handover: what a collaborator could do next
+- Run `maskgate tag --url ...` on the organisers' database and review `results/tags.json`; add labels if you want a
+  tagging score there.
+- Ideas not built: NER for free text, a concurrency/throughput test, the AWS adapters in `deploy/aws/README.md`,
+  letting support look customers up by an HMAC of the phone number instead of refusing the filter.
