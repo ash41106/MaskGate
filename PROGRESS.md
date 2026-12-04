@@ -22,7 +22,7 @@ the code; anything not yet measured says so.
 | 4 | Policy loader and masks, tests per dialect | Done |
 | 5 | Lineage, rewriter, guard, with tests | Done |
 | 6 | Audit log with tamper test | Done |
-| 7 | Gateway, CLI, API, Postman collection | To do |
+| 7 | Gateway, CLI, API, Postman collection | Done |
 | 8 | Streamlit UI | To do |
 | 9 | Benchmark, report, worked example | To do |
 | 10 | README | To do |
@@ -129,3 +129,21 @@ the code; anything not yet measured says so.
   100 threaded appends and 80 appends from 4 separate processes keep a valid chain. Full suite: 215 passed.
   Found on the way: on Windows a lock file being deleted raises `PermissionError` (not `FileExistsError`), which
   lost appends under contention. The chain stayed valid but entries were dropped; fixed by retrying.
+
+### Step 7: gateway, CLI, API, Postman (done)
+- `maskgate/gateway.py`: rewrite -> bind (HMAC pads as parameters) -> execute on a **read-only session** ->
+  audit every outcome (ok / refused / error). Reports rewrite time and DB time separately. Max 1000 rows.
+- `db.readonly_engine()`: PostgreSQL `default_transaction_read_only` + `statement_timeout`; MySQL
+  `SESSION TRANSACTION READ ONLY` + `max_execution_time`; SQLite `PRAGMA query_only`. Verified that a DELETE is
+  rejected by the database itself on all three (defence in depth behind the rewriter).
+- `maskgate/auth.py`: `AuthProvider` interface; `DemoHeaderAuth` reads `X-Role` / `X-User` (demo only).
+- `maskgate/cli.py` (Typer): `tag`, `query`, `audit verify`, `audit tail`, `checksum`, `bench`, `roles`.
+- `maskgate/api.py` (FastAPI): `POST /query` (403 when refused, 401 without a valid role, 502 on DB error),
+  `GET /tags`, `GET /audit?limit=`, `GET /audit/verify`, `GET /health`.
+- `postman/maskgate.postman_collection.json` (built by `postman/build_collection.py`): health, tags, one query per
+  role, 3 attacks, audit, verify. `postman/run_collection.py` replays it: **11/11 passed on PostgreSQL, MySQL and
+  SQLite** against a live uvicorn server.
+- Tests: `tests/test_gateway_api_cli.py` 12 passed (four roles per backend, refusals audited, raw-table checksums
+  unchanged, read-only sessions, API status codes, CLI). Full suite: 227 passed.
+- Dependency issue found: `opentelemetry-api` 1.46.0 breaks FastAPI 0.165.1 (every request raised a TypeError in
+  FastAPI's telemetry). Pinned `opentelemetry-api<1.46` in `pyproject.toml`.

@@ -16,7 +16,8 @@ def req(name: str, method: str, path: str, role: str | None = None, sql: str | N
     if role:
         headers += [{"key": "X-Role", "value": role}, {"key": "X-User", "value": f"postman-{role}"}]
     base, _, query = path.partition("?")
-    url: dict = {"raw": "{{baseUrl}}" + path, "host": ["{{baseUrl}}"], "path": [p for p in base.strip("/").split("/") if p]}
+    parts = [p for p in base.strip("/").split("/") if p]
+    url: dict = {"raw": "{{baseUrl}}" + path, "host": ["{{baseUrl}}"], "path": parts}
     if query:
         url["query"] = [{"key": k, "value": v} for k, v in (x.split("=") for x in query.split("&"))]
     r: dict = {"name": name, "request": {"method": method, "header": headers, "description": desc, "url": url}}
@@ -35,11 +36,14 @@ ITEMS = [
     req("Tags", "GET", "/tags", desc="Auto-generated column tags with confidence and evidence."),
     req("Query as support", "POST", "/query", "support", JOIN, 200,
         "Same query, support role: card 4111-XXXX-XXXX-1111, Aadhaar/PAN redacted, balance hidden.",
-        "pm.test('card is partially masked', () => pm.expect(pm.response.json().rows[0][5]).to.include('-XXXX-XXXX-'));"),
+        "pm.test('card is partially masked', () => "
+        "pm.expect(pm.response.json().rows[0][5]).to.include('-XXXX-XXXX-'));"),
     req("Query as analyst", "POST", "/query", "analyst", JOIN, 200,
         "Analyst: HMAC tokens instead of identifiers, balance as a bucket.",
-        "pm.test('balance is a bucket', () => pm.expect(pm.response.json().decisions[6].action).to.eql('bucket'));"),
-    req("Query as auditor", "POST", "/query", "auditor", JOIN, 200, "Auditor: Aadhaar last 4, PAN partial, amounts raw."),
+        "pm.test('balance is a bucket', () => "
+        "pm.expect(pm.response.json().decisions[6].action).to.eql('bucket'));"),
+    req("Query as auditor", "POST", "/query", "auditor", JOIN, 200,
+        "Auditor: Aadhaar last 4, PAN partial, amounts raw."),
     req("Query as dba", "POST", "/query", "dba", JOIN, 200, "DBA: raw values (a CVV would still be redacted)."),
     req("Attack: WHERE LIKE probing (support)", "POST", "/query", "support",
         "SELECT cust_id FROM cards WHERE card_no LIKE '4111%'", 403,
