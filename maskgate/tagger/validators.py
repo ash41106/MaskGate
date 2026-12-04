@@ -223,6 +223,32 @@ def is_amount(v: Any) -> bool:
         return False
 
 
+_NAME_WORD = re.compile(r"^(?:[A-Z][a-z]+\.?|[A-Z]\.)$")
+_ADDR_HINT = re.compile(r"\b(road|rd|street|st|nagar|colony|lane|marg|chowk|sector|block|apt|flat|house|"
+                        r"h\.?no|layout|cross|main|circle|ganj|pur|abad|path|vihar)\b", re.I)
+
+
+def is_person_name(v: Any) -> bool:
+    """2-4 capitalised alphabetic words (weak: branch names look like this too)."""
+    words = text(v).split()
+    return 2 <= len(words) <= 4 and all(_NAME_WORD.match(w) for w in words)
+
+
+def is_address(v: Any) -> bool:
+    """Contains a house/street number and a street-like word or a comma (weak)."""
+    s = text(v)
+    return bool(re.search(r"\d", s)) and (bool(_ADDR_HINT.search(s)) or "," in s) and len(s) >= 10
+
+
+def is_score(v: Any) -> bool:
+    """Integer in the CIBIL range 300-900 (weak)."""
+    try:
+        f = float(text(v))
+    except ValueError:
+        return False
+    return f.is_integer() and 300 <= f <= 900
+
+
 VALIDATORS = {
     "CARD": is_card,
     "AADHAAR": is_aadhaar,
@@ -237,6 +263,28 @@ VALIDATORS = {
     "CVV": is_cvv,
     "ACCOUNT_NO": is_account_no,
     "AMOUNT": is_amount,
+    "SCORE": is_score,
+    "NAME": is_person_name,
+    "ADDRESS": is_address,
+}
+
+CHECK_LABEL = {
+    "CARD": "pass Luhn (13-19 digits)",
+    "AADHAAR": "pass Verhoeff (12-digit Aadhaar)",
+    "PAN": "match the PAN format",
+    "IFSC": "match the IFSC format",
+    "PHONE": "are Indian mobile numbers",
+    "EMAIL": "are email addresses",
+    "UPI": "are UPI IDs",
+    "DOB": "are plausible birth dates (age 18-100)",
+    "CARD_EXPIRY": "look like card expiry MM/YY",
+    "PINCODE": "are 6-digit PIN codes",
+    "CVV": "are 3-4 digit codes",
+    "ACCOUNT_NO": "are 9-18 digit numbers",
+    "AMOUNT": "are numeric",
+    "SCORE": "are integers in 300-900",
+    "NAME": "look like person names",
+    "ADDRESS": "look like street addresses",
 }
 
 # ---------------------------------------------------------------- free-text scanning
@@ -248,7 +296,8 @@ AADHAAR_IN_TEXT = re.compile(r"(?<![0-9])[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}
 PAN_IN_TEXT = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]{3}[PCHFATBLJGpchfatbljg][A-Za-z][0-9]{4}[A-Za-z](?![A-Za-z0-9])")
 PHONE_IN_TEXT = re.compile(r"(?<![0-9])(?:\+91[ -]?|0)?[6-9][0-9]{4}[ -]?[0-9]{5}(?![0-9])")
 EMAIL_IN_TEXT = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}")
-UPI_IN_TEXT = re.compile(r"(?<![A-Za-z0-9._\-])[A-Za-z0-9._\-]{2,}@[A-Za-z][A-Za-z0-9]{1,63}(?![A-Za-z0-9.@])")
+UPI_IN_TEXT = re.compile(r"(?<![A-Za-z0-9._\-])[A-Za-z0-9._\-]{2,}@[A-Za-z][A-Za-z0-9]{1,63}"
+                         r"(?![A-Za-z0-9@]|\.[A-Za-z0-9])")
 
 TEXT_SCANNERS: list[tuple[str, re.Pattern[str], Any]] = [
     ("CARD", CARD_IN_TEXT, is_card),

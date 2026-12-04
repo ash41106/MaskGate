@@ -18,7 +18,7 @@ the code; anything not yet measured says so.
 |---|------|--------|
 | 1 | Scaffold, Docker Compose, config; both databases start | Done |
 | 2 | Schema and generator; seed all three backends | Done |
-| 3 | Validators and tagger, with tests | To do |
+| 3 | Validators and tagger, with tests | Done |
 | 4 | Policy loader and masks, tests per dialect | To do |
 | 5 | Lineage, rewriter, guard, with tests | To do |
 | 6 | Audit log with tamper test | To do |
@@ -45,7 +45,7 @@ the code; anything not yet measured says so.
   `txn_reference` (12 digits) always fails Verhoeff; `order_id` (16 digits) always fails Luhn;
   `branches.contact_phone` is a landline; `support_tickets.description` has PII inside sentences (~40% of rows);
   NULLs, spaced/dashed numbers, lowercase PANs.
-- `bench/labels.json`: ground truth for all 89 columns, written from the hand-written `LABELS` dict in
+- `bench/labels.json`: ground truth for all 84 columns, written from the hand-written `LABELS` dict in
   `generate.py` and reviewed by hand (`"hand_checked": true`).
 - Seeded with `--seed 42 --rows 100000` on SQLite, PostgreSQL and MySQL. Row counts identical on all three:
   branches 50, customers 2000, kyc 2000, accounts 2574, cards 1805, transactions 100000, support_tickets 3000,
@@ -53,3 +53,21 @@ the code; anything not yet measured says so.
 - Tests: `tests/test_seed.py`, 10 passed. One initial failure was real: STD landlines such as `080-6xxxxxxx`
   normalise to a mobile-looking number. Fixed in the validator (explicit `0STD-LOCAL` form is not a mobile);
   the test was not changed.
+
+### Step 3: validators and tagger (done)
+- `maskgate/tagger/validators.py`: Luhn, Verhoeff, Aadhaar, PAN, IFSC, Indian mobile (rejects `0STD-LOCAL`
+  landlines), email, UPI, DOB, card expiry, PIN code, CVV, account no, amount; plus free-text PII finders
+  (`find_pii_in_text`, `redact_pii_in_text`) that confirm every candidate with the checksum validators.
+- `maskgate/tagger/rules.py`: weighted column-name rules (max weight 0.5) and the PII type -> tag mapping.
+- `maskgate/tagger/tagger.py`: noisy-OR of name and value evidence; name evidence is discarded when sampled
+  values contradict it (`customer_uid`, `card_type`, `contact_phone`). Columns with no values are tagged on a
+  strong name match at capped confidence (fail-safe). Output: `results/tags.json` (never the DB).
+- `python -m maskgate.tagger --backend postgres` prints the rich table.
+- Measured: 84/84 columns tagged correctly on SQLite, PostgreSQL and MySQL against `bench/labels.json`.
+  Caveat: we wrote both the generator and the rules, so this score is optimistic. The benchmark (step 9) will also
+  run a held-out check with obfuscated column names, and the real test is the organisers' database.
+- Tests: 56 passed (`test_validators.py`, `test_tagger.py`, `test_seed.py`).
+  Failures found and fixed on the way: UPI at the end of a sentence was not redacted (regex bug); one invented
+  RuPay test number was not Luhn-valid (fixture replaced with a computed valid number); empty sensitive-named
+  columns were tagged PUBLIC (now tagged at capped confidence; the test was made stricter, not weaker);
+  a float rounding error at the threshold.

@@ -1,0 +1,977 @@
+{
+  "generated_at": "2026-12-04T18:55:38+00:00",
+  "source": "postgresql+psycopg://maskgate:***@127.0.0.1:55432/bank",
+  "columns": {
+    "accounts.account_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "101/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "accounts.cust_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "70/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "accounts.account_no": {
+      "tag": "PII_HIGH",
+      "pii_type": "ACCOUNT_NO",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'account_no' (ACCOUNT_NO, weight 0.5)",
+        "200/200 values are 9-18 digit numbers",
+        "200/200 values are numeric",
+        "decision: ACCOUNT_NO -> PII_HIGH (confidence 0.65)"
+      ],
+      "sql_type": "VARCHAR(18)",
+      "sampled": 200
+    },
+    "accounts.account_type": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(20)",
+      "sampled": 200
+    },
+    "accounts.ifsc": {
+      "tag": "PUBLIC",
+      "pii_type": "IFSC",
+      "confidence": 0.945,
+      "evidence": [
+        "name matches 'ifsc' (IFSC, weight 0.45)",
+        "200/200 values match the IFSC format",
+        "decision: IFSC -> PUBLIC (confidence 0.94)"
+      ],
+      "sql_type": "VARCHAR(11)",
+      "sampled": 200
+    },
+    "accounts.balance": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'balance' (AMOUNT, weight 0.5)",
+        "200/200 values are numeric",
+        "31/200 values are 9-18 digit numbers",
+        "decision: AMOUNT -> FINANCIAL_CONFIDENTIAL (confidence 0.65)"
+      ],
+      "sql_type": "NUMERIC(16, 2)",
+      "sampled": 200
+    },
+    "accounts.nominee_name": {
+      "tag": "PII_LOW",
+      "pii_type": "NAME",
+      "confidence": 0.649,
+      "evidence": [
+        "name matches 'nominee_name' (NAME, weight 0.5)",
+        "199/200 values look like person names",
+        "decision: NAME -> PII_LOW (confidence 0.65)"
+      ],
+      "sql_type": "VARCHAR(120)",
+      "sampled": 200
+    },
+    "accounts.status": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(12)",
+      "sampled": 200
+    },
+    "accounts.opened_on": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "DATE",
+      "sampled": 200
+    },
+    "beneficiaries.beneficiary_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "101/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "beneficiaries.cust_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "194/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "beneficiaries.beneficiary_name": {
+      "tag": "PII_LOW",
+      "pii_type": "NAME",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'beneficiary_name' (NAME, weight 0.5)",
+        "200/200 values look like person names",
+        "decision: NAME -> PII_LOW (confidence 0.65)"
+      ],
+      "sql_type": "VARCHAR(120)",
+      "sampled": 200
+    },
+    "beneficiaries.beneficiary_account_no": {
+      "tag": "PII_HIGH",
+      "pii_type": "ACCOUNT_NO",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'account_no' (ACCOUNT_NO, weight 0.5)",
+        "200/200 values are 9-18 digit numbers",
+        "200/200 values are numeric",
+        "decision: ACCOUNT_NO -> PII_HIGH (confidence 0.65)"
+      ],
+      "sql_type": "VARCHAR(18)",
+      "sampled": 200
+    },
+    "beneficiaries.beneficiary_ifsc": {
+      "tag": "PUBLIC",
+      "pii_type": "IFSC",
+      "confidence": 0.945,
+      "evidence": [
+        "name matches 'ifsc' (IFSC, weight 0.45)",
+        "200/200 values match the IFSC format",
+        "decision: IFSC -> PUBLIC (confidence 0.94)"
+      ],
+      "sql_type": "VARCHAR(11)",
+      "sampled": 200
+    },
+    "beneficiaries.upi_id": {
+      "tag": "PII_LOW",
+      "pii_type": "UPI",
+      "confidence": 0.945,
+      "evidence": [
+        "name matches 'upi' (UPI, weight 0.45)",
+        "200/200 values are UPI IDs",
+        "decision: UPI -> PII_LOW (confidence 0.94)"
+      ],
+      "sql_type": "VARCHAR(80)",
+      "sampled": 200
+    },
+    "beneficiaries.nickname": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(40)",
+      "sampled": 200
+    },
+    "beneficiaries.transfer_limit": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'limit' (AMOUNT, weight 0.5)",
+        "200/200 values are numeric",
+        "decision: AMOUNT -> FINANCIAL_CONFIDENTIAL (confidence 0.65)"
+      ],
+      "sql_type": "NUMERIC(14, 2)",
+      "sampled": 200
+    },
+    "beneficiaries.added_on": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "DATE",
+      "sampled": 200
+    },
+    "branches.branch_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "50/50 values are numeric",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 50
+    },
+    "branches.branch_name": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.748,
+      "evidence": [
+        "42/50 values look like person names",
+        "decision: PUBLIC (best candidate NAME at 0.25, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(120)",
+      "sampled": 50
+    },
+    "branches.ifsc": {
+      "tag": "PUBLIC",
+      "pii_type": "IFSC",
+      "confidence": 0.945,
+      "evidence": [
+        "name matches 'ifsc' (IFSC, weight 0.45)",
+        "50/50 values match the IFSC format",
+        "decision: IFSC -> PUBLIC (confidence 0.94)"
+      ],
+      "sql_type": "VARCHAR(11)",
+      "sampled": 50
+    },
+    "branches.city": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.997,
+      "evidence": [
+        "1/50 values look like person names",
+        "decision: PUBLIC (best candidate NAME at 0.00, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(60)",
+      "sampled": 50
+    },
+    "branches.state": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.976,
+      "evidence": [
+        "8/50 values look like person names",
+        "decision: PUBLIC (best candidate NAME at 0.02, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(60)",
+      "sampled": 50
+    },
+    "branches.contact_phone": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "name matches 'phone' but only 0/50 values are Indian mobile numbers: name evidence for PHONE ignored",
+        "50/50 values are 9-18 digit numbers",
+        "decision: PUBLIC (best candidate ACCOUNT_NO at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(20)",
+      "sampled": 50
+    },
+    "cards.card_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "name matches 'card' but only 0/200 values pass Luhn (13-19 digits): name evidence for CARD ignored",
+        "200/200 values are numeric",
+        "101/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "cards.account_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "133/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "cards.cust_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "108/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "cards.card_no": {
+      "tag": "PII_HIGH",
+      "pii_type": "CARD",
+      "confidence": 0.973,
+      "evidence": [
+        "name matches 'card_no' (CARD, weight 0.45)",
+        "200/200 values pass Luhn (13-19 digits)",
+        "200/200 values are 9-18 digit numbers",
+        "decision: CARD -> PII_HIGH (confidence 0.97)"
+      ],
+      "sql_type": "VARCHAR(23)",
+      "sampled": 200
+    },
+    "cards.card_type": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "name matches 'card' but only 0/200 values pass Luhn (13-19 digits): name evidence for CARD ignored",
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(12)",
+      "sampled": 200
+    },
+    "cards.cvv": {
+      "tag": "PII_HIGH",
+      "pii_type": "CVV",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'cvv' (CVV, weight 0.5)",
+        "200/200 values are 3-4 digit codes",
+        "200/200 values are numeric",
+        "decision: CVV -> PII_HIGH (confidence 0.65)"
+      ],
+      "sql_type": "VARCHAR(4)",
+      "sampled": 200
+    },
+    "cards.expiry": {
+      "tag": "PII_HIGH",
+      "pii_type": "CARD_EXPIRY",
+      "confidence": 0.78,
+      "evidence": [
+        "name matches 'expir' (CARD_EXPIRY, weight 0.45)",
+        "200/200 values look like card expiry MM/YY",
+        "decision: CARD_EXPIRY -> PII_HIGH (confidence 0.78)"
+      ],
+      "sql_type": "VARCHAR(7)",
+      "sampled": 200
+    },
+    "cards.credit_limit": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'credit_limit' (AMOUNT, weight 0.5)",
+        "200/200 values are numeric",
+        "decision: AMOUNT -> FINANCIAL_CONFIDENTIAL (confidence 0.65)"
+      ],
+      "sql_type": "NUMERIC(14, 2)",
+      "sampled": 200
+    },
+    "cards.status": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(12)",
+      "sampled": 200
+    },
+    "customers.cust_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "101/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "customers.customer_uid": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "name matches 'uid' but only 0/200 values pass Verhoeff (12-digit Aadhaar): name evidence for AADHAAR ignored",
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(36)",
+      "sampled": 200
+    },
+    "customers.full_name": {
+      "tag": "PII_LOW",
+      "pii_type": "NAME",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'full_name' (NAME, weight 0.5)",
+        "200/200 values look like person names",
+        "decision: NAME -> PII_LOW (confidence 0.65)"
+      ],
+      "sql_type": "VARCHAR(120)",
+      "sampled": 200
+    },
+    "customers.email": {
+      "tag": "PII_LOW",
+      "pii_type": "EMAIL",
+      "confidence": 0.973,
+      "evidence": [
+        "name matches 'email' (EMAIL, weight 0.45)",
+        "200/200 values are email addresses",
+        "decision: EMAIL -> PII_LOW (confidence 0.97)"
+      ],
+      "sql_type": "VARCHAR(160)",
+      "sampled": 200
+    },
+    "customers.phone": {
+      "tag": "PII_LOW",
+      "pii_type": "PHONE",
+      "confidence": 0.89,
+      "evidence": [
+        "name matches 'phone' (PHONE, weight 0.45)",
+        "200/200 values are Indian mobile numbers",
+        "173/200 values are numeric",
+        "decision: PHONE -> PII_LOW (confidence 0.89)"
+      ],
+      "sql_type": "VARCHAR(20)",
+      "sampled": 200
+    },
+    "customers.dob": {
+      "tag": "PII_LOW",
+      "pii_type": "DOB",
+      "confidence": 0.75,
+      "evidence": [
+        "name matches 'dob' (DOB, weight 0.5)",
+        "200/200 values are plausible birth dates (age 18-100)",
+        "decision: DOB -> PII_LOW (confidence 0.75)"
+      ],
+      "sql_type": "DATE",
+      "sampled": 200
+    },
+    "customers.address": {
+      "tag": "PII_LOW",
+      "pii_type": "ADDRESS",
+      "confidence": 0.645,
+      "evidence": [
+        "name matches 'address' (ADDRESS, weight 0.5)",
+        "194/200 values look like street addresses",
+        "decision: ADDRESS -> PII_LOW (confidence 0.65)"
+      ],
+      "sql_type": "VARCHAR(255)",
+      "sampled": 200
+    },
+    "customers.city": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.991,
+      "evidence": [
+        "12/200 values look like person names",
+        "decision: PUBLIC (best candidate NAME at 0.01, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(60)",
+      "sampled": 200
+    },
+    "customers.pincode": {
+      "tag": "PII_LOW",
+      "pii_type": "PINCODE",
+      "confidence": 0.639,
+      "evidence": [
+        "name matches 'pincode' (PINCODE, weight 0.5)",
+        "185/200 values are 6-digit PIN codes",
+        "200/200 values are numeric",
+        "decision: PINCODE -> PII_LOW (confidence 0.64)"
+      ],
+      "sql_type": "VARCHAR(6)",
+      "sampled": 200
+    },
+    "customers.annual_income": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'income' (AMOUNT, weight 0.5)",
+        "200/200 values are numeric",
+        "107/200 values are 9-18 digit numbers",
+        "decision: AMOUNT -> FINANCIAL_CONFIDENTIAL (confidence 0.65)"
+      ],
+      "sql_type": "NUMERIC(14, 2)",
+      "sampled": 200
+    },
+    "customers.branch_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "customers.created_at": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "TIMESTAMP",
+      "sampled": 200
+    },
+    "kyc.kyc_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "101/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "kyc.cust_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "101/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "kyc.aadhaar_no": {
+      "tag": "PII_HIGH",
+      "pii_type": "AADHAAR",
+      "confidence": 0.973,
+      "evidence": [
+        "name matches 'aadhaar' (AADHAAR, weight 0.45)",
+        "200/200 values pass Verhoeff (12-digit Aadhaar)",
+        "200/200 values are 9-18 digit numbers",
+        "decision: AADHAAR -> PII_HIGH (confidence 0.97)"
+      ],
+      "sql_type": "VARCHAR(14)",
+      "sampled": 200
+    },
+    "kyc.pan_no": {
+      "tag": "PII_HIGH",
+      "pii_type": "PAN",
+      "confidence": 0.973,
+      "evidence": [
+        "name matches 'pan' (PAN, weight 0.45)",
+        "200/200 values match the PAN format",
+        "decision: PAN -> PII_HIGH (confidence 0.97)"
+      ],
+      "sql_type": "VARCHAR(10)",
+      "sampled": 200
+    },
+    "kyc.kyc_status": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(20)",
+      "sampled": 200
+    },
+    "kyc.verified_on": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "DATE",
+      "sampled": 200
+    },
+    "loans.loan_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "101/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "loans.cust_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "187/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "loans.account_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "191/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "loans.loan_type": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(20)",
+      "sampled": 200
+    },
+    "loans.principal_amount": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'principal' (AMOUNT, weight 0.5)",
+        "200/200 values are numeric",
+        "92/200 values are 9-18 digit numbers",
+        "decision: AMOUNT -> FINANCIAL_CONFIDENTIAL (confidence 0.65)"
+      ],
+      "sql_type": "NUMERIC(14, 2)",
+      "sampled": 200
+    },
+    "loans.tenure_months": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "84/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "loans.emi_amount": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'emi' (AMOUNT, weight 0.5)",
+        "200/200 values are numeric",
+        "decision: AMOUNT -> FINANCIAL_CONFIDENTIAL (confidence 0.65)"
+      ],
+      "sql_type": "NUMERIC(12, 2)",
+      "sampled": 200
+    },
+    "loans.outstanding_amount": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'outstanding' (AMOUNT, weight 0.5)",
+        "200/200 values are numeric",
+        "56/200 values are 9-18 digit numbers",
+        "decision: AMOUNT -> FINANCIAL_CONFIDENTIAL (confidence 0.65)"
+      ],
+      "sql_type": "NUMERIC(14, 2)",
+      "sampled": 200
+    },
+    "loans.cibil_score": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "SCORE",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'cibil' (SCORE, weight 0.5)",
+        "200/200 values are integers in 300-900",
+        "200/200 values are numeric",
+        "decision: SCORE -> FINANCIAL_CONFIDENTIAL (confidence 0.65)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "loans.monthly_salary": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'salary' (AMOUNT, weight 0.5)",
+        "200/200 values are numeric",
+        "decision: AMOUNT -> FINANCIAL_CONFIDENTIAL (confidence 0.65)"
+      ],
+      "sql_type": "NUMERIC(12, 2)",
+      "sampled": 200
+    },
+    "loans.status": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(12)",
+      "sampled": 200
+    },
+    "loans.disbursed_on": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "DATE",
+      "sampled": 200
+    },
+    "support_tickets.ticket_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "101/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "support_tickets.cust_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "189/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "support_tickets.created_at": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "TIMESTAMP",
+      "sampled": 200
+    },
+    "support_tickets.channel": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(12)",
+      "sampled": 200
+    },
+    "support_tickets.category": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(30)",
+      "sampled": 200
+    },
+    "support_tickets.subject": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(120)",
+      "sampled": 200
+    },
+    "support_tickets.description": {
+      "tag": "PII_HIGH",
+      "pii_type": "FREE_TEXT",
+      "confidence": 0.95,
+      "evidence": [
+        "free text: 82/200 values contain embedded PII (PHONE x24, UPI x18, AADHAAR x17, CARD x14, PAN x12, EMAIL x10)",
+        "78/200 values look like street addresses",
+        "decision: FREE_TEXT -> PII_HIGH (confidence 0.95)"
+      ],
+      "sql_type": "TEXT",
+      "sampled": 200
+    },
+    "support_tickets.status": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(12)",
+      "sampled": 200
+    },
+    "support_tickets.priority": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(8)",
+      "sampled": 200
+    },
+    "transactions.txn_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "101/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "transactions.account_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "193/200 values are 3-4 digit codes",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "INTEGER",
+      "sampled": 200
+    },
+    "transactions.txn_date": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "TIMESTAMP",
+      "sampled": 200
+    },
+    "transactions.txn_type": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(10)",
+      "sampled": 200
+    },
+    "transactions.channel": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 1.0,
+      "evidence": [
+        "decision: PUBLIC (no name or value evidence, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(12)",
+      "sampled": 200
+    },
+    "transactions.amount": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'amount' (AMOUNT, weight 0.5)",
+        "200/200 values are numeric",
+        "decision: AMOUNT -> FINANCIAL_CONFIDENTIAL (confidence 0.65)"
+      ],
+      "sql_type": "NUMERIC(14, 2)",
+      "sampled": 200
+    },
+    "transactions.balance_after": {
+      "tag": "FINANCIAL_CONFIDENTIAL",
+      "pii_type": "AMOUNT",
+      "confidence": 0.65,
+      "evidence": [
+        "name matches 'balance' (AMOUNT, weight 0.5)",
+        "200/200 values are numeric",
+        "37/200 values are 9-18 digit numbers",
+        "decision: AMOUNT -> FINANCIAL_CONFIDENTIAL (confidence 0.65)"
+      ],
+      "sql_type": "NUMERIC(16, 2)",
+      "sampled": 200
+    },
+    "transactions.merchant": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.941,
+      "evidence": [
+        "79/200 values look like person names",
+        "decision: PUBLIC (best candidate NAME at 0.06, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(80)",
+      "sampled": 200
+    },
+    "transactions.counterparty_upi": {
+      "tag": "PII_LOW",
+      "pii_type": "UPI",
+      "confidence": 0.945,
+      "evidence": [
+        "name matches 'upi' (UPI, weight 0.45)",
+        "200/200 values are UPI IDs",
+        "decision: UPI -> PII_LOW (confidence 0.94)"
+      ],
+      "sql_type": "VARCHAR(80)",
+      "sampled": 200
+    },
+    "transactions.ref_no": {
+      "tag": "PII_HIGH",
+      "pii_type": "CARD",
+      "confidence": 0.95,
+      "evidence": [
+        "200/200 values pass Luhn (13-19 digits)",
+        "200/200 values are 9-18 digit numbers",
+        "decision: CARD -> PII_HIGH (confidence 0.95)"
+      ],
+      "sql_type": "VARCHAR(23)",
+      "sampled": 200
+    },
+    "transactions.txn_reference": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "200/200 values are 9-18 digit numbers",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(12)",
+      "sampled": 200
+    },
+    "transactions.order_id": {
+      "tag": "PUBLIC",
+      "pii_type": null,
+      "confidence": 0.7,
+      "evidence": [
+        "200/200 values are numeric",
+        "200/200 values are 9-18 digit numbers",
+        "decision: PUBLIC (best candidate AMOUNT at 0.30, below threshold 0.5)"
+      ],
+      "sql_type": "VARCHAR(16)",
+      "sampled": 200
+    }
+  }
+}
